@@ -1,0 +1,115 @@
+# Views provider
+
+The porpose of this class is to enable the SDK views to be overriden by the host app.
+
+Example:
+
+```java
+myViewsProvider = new SearchViewsProvider() {
+            @Override
+            public NRCustomDislikeDialog getDislikeDialog(DislikeConfiguration configuration) {
+                return myDislikeDialog.newInstance(configuration, new ViewIdsFactory(getNegativeFeedbackDialogLayout(), getDislikeIdsProducer()));
+            }
+
+            @Override
+            public int getNegativeFeedbackDialogLayout() {
+                return R.layout.my_dislike_dialog;
+            }
+
+            @Override
+            public ViewIdsFactory.IDsProducer getDislikeIdsProducer() {
+                return new ViewIdsFactory.IDsProducer() {
+                    @Override
+                    public int getTitleId() {
+                        return R.id.myDislikeTitle;
+                    }
+
+                    @Override
+                    public int getFeedbackEditTextId() {
+                        return R.id.myFeedbackEditText;
+                    }
+
+                    @Override
+                    public int getRadioId() {
+                        return R.id.myFeedback_radiogroup;
+                    }
+
+                    @Override
+                    public int getCancelButtonId() {
+                        return R.id.myCancelButton;
+                    }
+
+                    @Override
+                    public int getSubmitButtonId() {
+                        return R.id.myOkButton;
+                    }
+
+                    @Override
+                    public int getFirstRadioButtonId() {
+                        return R.id.myFeedback_radiobutton_first;
+                    }
+
+                    @Override
+                    public int getSecondRadioButtonId() {
+                        return R.id.myFeedback_radiobutton_second;
+                    }
+                };
+            }
+        };
+```
+
+## The avaliable configurations are
+
+## Views override options
+
+### Dislike dialog
+
+`int getDislikeDialogLayout()`
+
+`int getLikeViewLayout()`
+
+### Channeling view
+
+`int getChannelingLayout()`
+
+`int getChannelItemLayout()`
+
+### Article Layout
+
+`int getArticleLayout()`
+
+### Menu's design
+
+`int getResultsViewLayout()`
+
+`int getLabelItemTitleLayout()`
+
+Note: In order to change those view and continue using the nanorep controllers, one should use the same id's as shown at the next [examples](viewsProviderExamples).
+
+## Controllers override options
+
+`NRCustomDislikeDialog getDislikeDialog(DislikeConfiguration configuration)`
+
+`NRCustomLikeView getLikeView(Context context)`
+
+`NRCustomChannelView getChannelView(Context context)`
+
+`NRCustomSuggestionsView getSuggestionsView(Context context)`
+
+`NRCustomSearchBarView getSearchBarView(Context context)`
+
+`NRCustomContentView getContentView (Context context)`
+
+Note: The right way to create a custom controller is to extend the "NRCustom ..." classes, that provide the basic interface to be implemented.
+Follow the next [example](viewsProviderControllerExample) as a reference.
+
+### General controls
+
+`boolean isSearchBarAlwaysOnTop()` - If returns false the label title will appear on all the the fragments but the main menu
+
+`boolean showConfirmationDialogs()` - If returns false confirmation dialogs won't be shown
+
+### Id's producer
+
+`IDsProducer getDislikeIdsProducer()` - Its porpose is to coordinate between the controller and the user's custom view.
+Note: It is used only on the dislike dialog controller for now.
