@@ -77,7 +77,7 @@ android {
         minSdkVersion 16
         targetSdkVersion 27
         versionCode 1
-        versionName "1.7.6"
+        versionName {version_number}
     }
     buildTypes {
         release {
