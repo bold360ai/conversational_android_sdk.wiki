@@ -1,44 +1,61 @@
-* ### NanorepEngine
+### Getting Started
 
-    [NRConfiguration](NRConfiguration)
+[Requirements](InstallationRequirements)
 
-    [NRFAQGroupItem](NRFAQGroupItem)
+[How to use the SDK](HowToUseSDK)
 
-    [NRQueryResult](NRQueryResult)
-
-    [Advanced](Advanced)
+[Basic Samples](https://github.com/Bold360ai/Bold360ai-Android-SDK-samples)
 
 ---
 
-* ### Nanorep Conversation
-    [Initializing a Conversation](ConversationInitializing)
+### Release Notes
 
-    [Error handling](ErrorHandling)
+[Release Notes](https://github.com/bold360ai/bold360ai_android_sdk/releases)
 
-    [History handling](HistoryHandling)
-
-    [Chat engagement](ChatEngagement)
-
-    [Chat components](ChatComponents)
-
-    [Timestamp notation](Timestamp)
-
-    [Personal Information](Personal_Information)
-
-    [NRChannel](NRChannel)
----
-
-* ### Nanorep Search
-    [Initializing a Search Widget](Search_Initialization)
-
-    [Forms a Search Widget](search_forms)
-
-    [Search like view customization](Search_likeViewType)
-
-    [Customize Views](search_ViewsProvider)
-
-    [NRChanneling](NRChanneling)
-
-    [NRSearchResponse](NRSearchResponse)
+[Versions List](https://github.com/bold360ai/bold360ai_android_sdk/tags)
 
 ---
+
+### NanorepEngine
+
+[NRConfiguration](NRConfiguration)
+
+[NRFAQGroupItem](NRFAQGroupItem)
+
+[NRQueryResult](NRQueryResult)
+
+[Advanced](Advanced)
+
+---
+
+### Nanorep Conversation
+[Initializing a Conversation](ConversationInitializing)
+
+[Error handling](ErrorHandling)
+
+[History handling](HistoryHandling)
+
+[Chat engagement](ChatEngagement)
+
+[Chat components](ChatComponents)
+
+[Timestamp notation](Timestamp)
+
+[Personal Information](Personal_Information)
+
+[NRChannel](NRChannel)
+
+---
+
+### Nanorep Search
+[Initializing a Search Widget](Search_Initialization)
+
+[Forms a Search Widget](search_forms)
+
+[Search like view customization](Search_likeViewType)
+
+[Customize Views](search_ViewsProvider)
+
+[NRChanneling](NRChanneling)
+
+[NRSearchResponse](NRSearchResponse)
