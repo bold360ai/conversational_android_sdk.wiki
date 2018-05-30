@@ -80,9 +80,8 @@ There is an option to update the channels field after the user send feedback usi
 
 ```java
 Nanorep.getInstance().getDislikeChanneling(articleId, false, new OnDataResponse<List<NRChanneling>>() {
-@Override
+            @Override
             public void onSuccess(List<NRChanneling> response) {
-
                 NRArticleView view = getArticleView()
                     NRQueryResult fetchedResult = view.getResult().getFetchedResult();
                     for (NRChanneling channel : response) {
@@ -98,5 +97,5 @@ Nanorep.getInstance().getDislikeChanneling(articleId, false, new OnDataResponse<
                 Log.e("updateChanneling", "error on updateChanneling: " + error.getData());
                 channelView.setVisibility(View.GONE);
             }
-}
+        });
 ```
