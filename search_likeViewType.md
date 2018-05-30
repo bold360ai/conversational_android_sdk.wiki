@@ -71,3 +71,33 @@ Example:
         };
 }
 ```
+
+__*Update channels by users feedback*__
+
+___
+
+There is an option to update the channels field after the user send feedback using `getChanneling()` method.
+Example:
+
+```java
+Nanorep.getInstance().getDislikeChanneling(articleId, false, new OnDataResponse<List<NRChanneling>>() {
+@Override
+            public void onSuccess(List<NRChanneling> response) {
+
+                NRArticleView view = getArticleView()
+                    NRQueryResult fetchedResult = view.getResult().getFetchedResult();
+                    for (NRChanneling channel : response) {
+                        channel.setQueryResult(fetchedResult);
+                    }
+                }
+                channelView.setVisibility(View.VISIBLE);
+                channelView.setChanneling(response);
+            }
+
+            @Override
+            public void onError(NRConnectionException error) {
+                Log.e("updateChanneling", "error on updateChanneling: " + error.getData());
+                channelView.setVisibility(View.GONE);
+            }
+}
+```
