@@ -28,7 +28,7 @@ the defoalts of this object are set from the `NRConfiguration()` class.
 Example:
 
 ```java
-        DislikeConfiguration configuration = new DislikeConfiguration(Nanorep.getInstance().getNRConfiguration()) {
+DislikeConfiguration configuration = new DislikeConfiguration(Nanorep.getInstance().getNRConfiguration()) {
             @Override
             public DislikeDialogListener getDislikeDialogListener() {
                 return new DislikeDialogListener() {
