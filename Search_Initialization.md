@@ -138,6 +138,14 @@ Nanorep.getInstance().setWidgetListener(new Nanorep.NanoRepWidgetListener() {
         });
 ```
 
+__*Kills the current session*__
+
+___
+
+```java
+Nanorep.getInstance().reset()
+```
+
 __*Start the Nanorep UI:*__
 ___
 When `onConfigurationFetched()` is being called the configuration is ready and can be used:
