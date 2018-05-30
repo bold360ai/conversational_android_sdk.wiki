@@ -72,7 +72,7 @@ DislikeConfiguration configuration = new DislikeConfiguration(Nanorep.getInstanc
 }
 ```
 
-__*Update channels by users feedback*__
+__*Update channels by the user's feedback*__
 
 ___
 
