@@ -252,3 +252,7 @@ Map<String, String> map = new HashMap<>();
                 .replace(R.id.content_main, deepLinkFragment)
                 .commitAllowingStateLoss();
 ```
+
+### Sample Application
+
+For search demo app [Click Here](https://github.com/bold360ai/Bold360ai-Android-SDK-Samples/tree/master/SearchDemo)
