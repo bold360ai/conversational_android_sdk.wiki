@@ -141,14 +141,6 @@ Nanorep.getInstance().setWidgetListener(new Nanorep.NanoRepWidgetListener() {
         });
 ```
 
-__*Kills the current session*__
-
-___
-
-```java
-Nanorep.getInstance().reset()
-```
-
 __*Start the Nanorep UI:*__
 ___
 When `onConfigurationFetched()` is being called the configuration is ready and can be used:
@@ -232,15 +224,21 @@ Using the next snipped, the user can open an article directly.
 
 ```java
 
+ // Extra data sample:
 Map<String, String> map = new HashMap<>();
         map.put("example", "122222");
 
+// DeepLinkFragment instance:
+// deepLinkingServicesProvider injects the widget listener and the search provider to the fragment, it can be null
         DeepLinkFragment deepLinkFragment = DeepLinkFragment.newInstance(articleId, accountParams, new DeepLinkFragment.deepLinkingServicesProvider() {
+
+            // The widget listener can be null - in that case the fragment creates its own listener.
             @Override
             public Nanorep.NanoRepWidgetListener getWidgetListener() {
                 return myWidgetListener;
             }
 
+            // The search views provider can be null - in that case the fragment takes Nanorep's default views
             @Override
             public SearchViewsProvider getSearchViewsProvider() {
                 return myViewsProvider;
@@ -248,12 +246,20 @@ Map<String, String> map = new HashMap<>();
 
         });
 
+        // sets the extra data to the fragment instance (optional)
         deepLinkFragment.setArticleExtraData(map);
 
         getSupportFragmentManager()
                 .beginTransaction()
                 .replace(R.id.content_main, deepLinkFragment)
                 .commitAllowingStateLoss();
+```
+__*Kills the current session*__
+
+___
+
+```java
+Nanorep.getInstance().reset()
 ```
 
 ### Sample Application
