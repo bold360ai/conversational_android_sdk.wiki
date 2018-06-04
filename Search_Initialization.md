@@ -11,6 +11,8 @@
 *`Project build.gradle:`*
 
 ```javascript
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
 buildscript {
 
     repositories {
@@ -26,7 +28,7 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.1.2'
+        classpath 'com.android.tools.build:gradle:3.2.0-alpha14'
         classpath 'com.jfrog.bintray.gradle:gradle-bintray-plugin:1.6'
         classpath 'com.github.dcendents:android-maven-gradle-plugin:1.5'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
@@ -77,7 +79,7 @@ android {
         minSdkVersion 16
         targetSdkVersion 27
         versionCode 1
-        versionName {version_number}
+        versionName "1.8.2"
     }
     buildTypes {
         release {
@@ -89,7 +91,8 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    compile 'com.nanorep.search:ui:1.8.2'
+    api 'com.nanorep.search:ui:1.8.2'
+
     implementation "com.android.support:design:$androidSupportVer"
 }
 ```
