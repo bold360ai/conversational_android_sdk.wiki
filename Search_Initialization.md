@@ -89,7 +89,7 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    compile 'com.nanorep.search:ui:1.7.6'
+    compile 'com.nanorep.search:ui:1.8.2'
     implementation "com.android.support:design:$androidSupportVer"
 }
 ```
