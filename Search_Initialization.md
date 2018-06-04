@@ -165,7 +165,7 @@ When `onConfigurationFetched()` is being called the configuration is ready and c
 `SearchInjector():` Is a class that being used to pass configurations from the hosting app to the Nanorep SDK.
 If the hosting app don't send any new configuration it should use `new DefaultsInjector()`.
 
-`getNRConfiguration()`: Contains all the data about the account like FAQs and dynamic text for dislike ...
+`getNRConfiguration()`: Contains all the data about the account like FAQs and dynamic text for dislike.
 `getNRConfiguration().getGroups()`: An array of [NRFAQGroupItem](NRFAQGroupItem) which contains all FAQs.
 
 __*Auto Complete*__
