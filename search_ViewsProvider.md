@@ -58,11 +58,11 @@ myViewsProvider = new SearchViewsProvider() {
         };
 ```
 
-## The avaliable configurations are
+## The avaliable custom configurations are
 
 ## Views override options
 
-### Dislike dialog
+### Dislike dialog view
 
 `int getDislikeDialogLayout()`
 
@@ -74,7 +74,7 @@ myViewsProvider = new SearchViewsProvider() {
 
 `int getChannelItemLayout()`
 
-### Article Layout
+### Article view
 
 `int getArticleLayout()`
 
@@ -83,6 +83,10 @@ myViewsProvider = new SearchViewsProvider() {
 `int getResultsViewLayout()`
 
 `int getLabelItemTitleLayout()`
+
+### Confirmation Dialog view
+
+`int getConfirmationDialogsView()`
 
 Note: In order to change those view and continue using the nanorep controllers, one should use the same id's as shown at the next [examples](viewsProviderExamples).
 
@@ -107,7 +111,15 @@ Follow the next [example](viewsProviderControllerExample) as a reference.
 
 `boolean isSearchBarAlwaysOnTop()` - If returns false the label title will appear on all the the fragments but the main menu
 
-`boolean showConfirmationDialogs()` - If returns false confirmation dialogs won't be shown
+`boolean showChannelConfirmationDialogs(NRChanneling channeling)`- If returns false Channel ConfirmationDialogs won't be shown
+
+`boolean showFeedbackConfirmationDialogs()` - If returns false feedback confirmation dialogs won't be shown
+
+## Data Classes
+
+`ConfirmationDialogText getConfirmationDialogText (String languageCode)`- Set the confirmation dialogs texts by languageCode
+
+NOTE: Get Nanorep defualt texts by ConfirmationDialogText.getDefaultData()
 
 ### Id's producer
 
