@@ -80,7 +80,7 @@ myViewsProvider = new SearchViewsProvider() {
 
 ### Menu's design
 
-`int getResultsViewLayout()`
+`int getMenuViewLayout()`
 
 `int getLabelItemTitleLayout()`
 
