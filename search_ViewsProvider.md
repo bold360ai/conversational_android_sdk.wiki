@@ -82,11 +82,11 @@ myViewsProvider = new SearchViewsProvider() {
 
 `int getMenuViewLayout()`
 
-`int getLabelItemTitleLayout()`
+`int getMenuItemLayout()`
 
 ### Confirmation Dialog view
 
-`int getConfirmationDialogsView()`
+`int getConfirmationDialogsLayout()`
 
 Note: In order to change those view and continue using the nanorep controllers, one should use the same id's as shown at the next [examples](viewsProviderExamples).
 
