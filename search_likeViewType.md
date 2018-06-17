@@ -76,7 +76,7 @@ __*Update channels by the user's feedback*__
 
 ___
 
-There is an option to update the channels field after the user send feedback using `updateDislikeChanneling()` method, Example:
+There is an option to update the channels field after the user send feedback using `updateDislikeChanneling()`, Example:
 
 ```java
 Nanorep.getInstance().updateDislikeChanneling(articleId, false, new OnDataResponse<List<NRChanneling>>() {
