@@ -37,7 +37,7 @@
 
 [Chat engagement](ChatEngagement)
 
-[Chat Handover] (ChatHandover)
+[Chat Handover](ChatHandover)
 
 [Chat components](ChatComponents)
 
