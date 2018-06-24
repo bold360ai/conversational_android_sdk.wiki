@@ -49,7 +49,8 @@ nanoAccess.postStatement(statementRequest, onStatementResponseCallback)
  ___
 
  ## Statement Scopes
-Statements request/response has a `scope` definition. By default `scope = StatementScope.NanoBotScope()`.   
+Statements request/response has a `scope` definition.   
+By default `scope = StatementScope.NanoBotScope()`.   
 By using scopes, we can define different behavior or different look to the requests/responses under a certain scope.
 Currently, scopes can only indicate if a request/response was done as "live" or not.
 
