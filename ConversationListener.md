@@ -1,81 +1,75 @@
-# ConversationListener
-A listener interface that enables the application to control the conversation. Enables the application to react to events that are triggered within the conversation SDK, handle errors and activate action according to notifications. 
+# SDK listeners
 
-An implementation of this interface is passed both on nanorep conversation initialization and on instantiation of the NRConversationFragment.
+## ErrorListener
+Provides the ability to listens to SDK error notifications and react as needed.
+>Usage example: Collection of failed requests while offline and try to re-post them after re-connection.   
+
+```kotlin
+interface ErrorListener{
+    fun onError(error: NRError){}
+}
+```
+NRError object contains: code, reason, message and may contain an extra data, if needed, for error handling.
+>for example: failed statement error can have the following values:   
+    code = NRError.StatementError   
+    reason = NRError.ConversationNotFound or NRError.ConnectionException   
+    data = StatementRequest (the failed request object)
+
+This listener is the base for the following listeners.   
 
 
+## ConversationStateListener
+A tool to enable app to "listens" to conversation status changes and action requests.  
 ```java
-NanoRep.initializeConversation(nrAccount, conversationListenerImpl);
-
-
-
-public interface ConversationListener {
-
+public interface ConversationStateListener extends ErrorListener {
+    // indicates that conversation was created. requests passed to the SDK should contain the new id.
     void onConversationIdUpdated(String conversationId);
 
+    // on termination, enables app to release sources
     void onConversationTermination(Conversation conversation);
 
+    // a request to provide missing data for the bot get a contexted response.
     void onMissingEntities(StatementResponse response, NRConversationEngine.MissingEntitiesHandler handler);
 
+    // a request to provide personal info that will be used in the response display 
     void handlePersonalInformation(String methodName, NRPrivateInfo privateInfo);
 
-    void onError(@NotNull NRError error);
-
+    // indicates that live session was requested. 
     void onInitializeChatHandover();
 
-    void onChatHandoverInput(String input);
+    // passes request from the user to the live agent
+    void onChatHandoverInput(StatementRequest statementRequest);
 
-    void onPhoneNumberNavigation(String phoneNumber);
-
-    boolean onUrlNavigation(String url); // returns weather link could be activated
-
-    void onInAppNavigation(String navTo);
 }
 ```
 
-## What and Why
-- **onConversationIdUpdated** - once the conversation was initialized, a conversation creation API is posted to the server, and if all succeeded, the outcome is a ConversationId. This id is needed for all other requests to the server. The conversation id is passed to the application on the `onConversationIdUpdated` event. Once that event occurred, the [NRConversationFragment](ConversationFragment) can be added to the applications activity.   
-__**Notice,**__ The conversation fragment should not be added more than once. This event may happen more than once, in case the conversationId becomes invalid or expired. So before adding the fragment to the application, make sure it was not added before.
-    ```java
-    @Override
-    public void onConversationIdUpdated(String conversationId) {
-        
-        ...
-
-        FragmentManager fragmentManager = getFragmentManager();
-
-        // check if the fragment can be added, by validating the state of the fragmentManager
-        // and if the fragment was not already in the backstack.
-        if(fragmentManager == null || fragmentManager.isStateSaved() || 
-                        fragmentManager.findFragmentByTag(CONVERSATION_FRAGMENT_TAG) != null) {
-            return;
-        }
-
-        // fragment can be added:
-        conversationFragment = NRConversationFragment.newInstance(new ConversationInjector() {
-            @Override
-            public ConversationListener getListener() {
-                return null;
-            }
-
-            @Override
-            public ConversationViewsProvider getUiProvider() {
-                return null;
-            }
+An implementation is passed to the SDK on conversation initialization.
+```java
+NanoRep.initializeConversation(nrAccount, conversationStateListenerImpl);
+```
 
 
-            @Override
-            public HistoryHandler getHistoryHandler() {
-                return null;
-            }
-        }));
+>_Tip:_ Conversation fragment can be created on the `onConversationIdUpdated` event, which indicates that the conversation session was created and ready.
+  [_**make sure to open the fragment only once.**_]
 
-        fragmentManager.beginTransaction()
-                .replace(R.id.content_main, conversationFragment.get(), CONVERSATION_FRAGMENT_TAG)
-                .addToBackStack(null)
-                .commit();
+## ConversationEventListener
 
-    }
-    ```
+Listener to chat UI events.
+```kotlin
+interface ChatEventListener : ErrorListener {
 
-<sub>_**more to come...**_</sub>    
+    fun onPhoneNumberNavigation(phoneNumber: String)
+
+    fun onUrlNavigation(url: String): Boolean  // returns true if link could be activated
+
+    fun onInAppNavigation(navTo: String)
+
+    fun onChatLoaded()
+
+}
+```
+>**Notice, `onChatLoaded` is fired when the conversation UI was fully loaded and is ready to receive inputs.   
+Once loaded, app can inject requests/responses to the chat screen.**   
+Injections that will be done prior to this event will fail.
+
+   
