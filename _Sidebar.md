@@ -37,6 +37,8 @@
 
 [Chat engagement](ChatEngagement)
 
+[Chat Handover] (ChatHandover)
+
 [Chat components](ChatComponents)
 
 [Timestamp notation](Timestamp)

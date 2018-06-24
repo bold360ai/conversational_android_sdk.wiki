@@ -3,7 +3,7 @@
 
 History management is currently not provided by the SDK, it should be implemented by the using app.
 If history is required by the **`app`**, it should pass a HistoryProvider implementation, on ConversationFragment creation.
-ConversationFragment creation method expect to recieve an implementation of `ConversationInjector`. The Injector provides helpers classes for the Conversation functionality, among them an instance of `HistoryHandler`. `HistoryHandler` requiers a `HistoryProvider` implementation, that should be provided by the **`app`**. The historyProvider provides the actual access to history elelments. It enables fetching, add, remove and update of history items.
+ConversationFragment creation method expect to receive an implementation of `ConversationInjector`. The Injector provides helpers classes for the Conversation functionality, among them an instance of `HistoryHandler`. `HistoryHandler` requiers a `HistoryProvider` implementation, that should be provided by the **`app`**. The historyProvider provides the actual access to history elelments. It enables fetching, add, remove and update of history items.
 
 ``` java
 conversationFragment = NRConversationFragment.newInstance(new ConversationInjector() {
