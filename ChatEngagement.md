@@ -54,6 +54,6 @@ By using scopes, we can define different behavior or different look to the reque
 Currently, scopes can only indicate if a request/response was done as "live" or not.
 
 ### Available Scopes:
-- LiveHandoverScope - Indicate request/response under `Handover session`.
-- SystemScope - Can be used by the app to inject messages to the user, that are not `Bot` nor `live agent` messages.
-- NanoBotScope - Restricted to SDK use only. Marks requests that are passed to the bot, and responses that are returned from it.
+- **_LiveHandoverScope_** - Indicate request/response under `Handover session`.
+- **_SystemScope_** - Can be used by the app to inject messages to the user, that are not `Bot` nor `live agent` messages.
+- **_NanoBotScope_** - Restricted to SDK use only. Marks requests that are passed to the bot, and responses that are returned from it.
