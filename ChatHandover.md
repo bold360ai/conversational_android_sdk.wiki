@@ -2,7 +2,7 @@
 # Chat Handover   
 Giving the app control of the requests responses. Usually is used for app's Live agent supplier connection.   
 
-## Activating Handover
+### _Activating Handover_
 Handover activation is done by selecting the "chat" channel on response quick options.
 
 <img alt='Handover channel' src='images/handover-channel.png' width=50%/>     
@@ -28,7 +28,7 @@ conversationFragment.injectResponse("Hey, my name is Bob, how can I help?",
                                     StatementScope.HandoverScope()); 
 ```
 
-## Chatting via Handover
+### _Chatting via Handover_
 Requests to the handover are passed straight to the app using the `ConversationListener.onChatHandoverInput(StatementRequest statementRequest)` method.   
 The `statementRequest` object contains the same data as regular `Bot` request.   
 To get the request text use `statementRequest.getText()`.
@@ -52,11 +52,11 @@ That can be done by using the request provided callback.
     }
     ```
 
-## Ending Handover session
+### _Ending Handover session_
 At any time the app can end the `Handover session` using the `nanoAccess.endHandover()`.    
 Ending Handover chat can be triggered by user predefined request format, or by agent (app).
 
-## Error Handling
+### _Error Handling_
 `Handover requests` can be collected in case of failure, as with regular requests, and be re-posted, when handover service is available.    
 The re-posting of failed `Handover requests` is done by the app. Once a success response is available, the response should be passed to the SDK via the request provided callback.
 ```java
