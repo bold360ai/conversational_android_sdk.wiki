@@ -40,7 +40,9 @@ That can be done by using the request provided callback.
     ```java 
     OnStatementResponse callback = statementRequest.getCallback();
     if(callback != null) {
-        callback.onError(new NRError(NRError.LiveStatementError, NRError.ConnectionException, statementRequest));
+        callback.onError(new NRError(NRError.LiveStatementError, 
+                                     NRError.ConnectionException, 
+                                     statementRequest));
     }
     ```
 
