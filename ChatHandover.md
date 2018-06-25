@@ -2,6 +2,50 @@
 # Chat Handover   
 Giving the app control of the requests responses. Usually is used for app's Live agent supplier connection.   
 
+## Overview
+
+### Simple Flow
+![Sequence Diagram](diagrams/handover-sd.png)
+
+<details>
+<summary>UML internal code</summary>
+
+@startuml
+
+Actor User
+participant Chat
+participant SDK
+participant App
+
+Actor Agent
+
+User -> Chat: select "chat" channel
+Chat -> SDK: start Handover session
+SDK --> App: onInitializeChatHandover()\nHandover session started
+...
+App -> Chat: injectResponse("waiting for agent..",\nStatementScope.SystemScope())
+App -> Chat: injectResponse("Hello, how can i help?",\nStatementScope.HandoverScope)
+...
+Loop Chatting with Agent
+|||
+User --> Chat: typing request to agent
+Chat -> SDK: postRequest(StatementRequest)
+SDK --> App: onChatHandoverInput()\nrequest to agent
+App --> Agent: handle request
+activate Agent
+Agent --> App: response
+deactivate Agent
+App -> Chat: injectResponse("response from agent...",\nStatementScope.HandoverScope)
+|||
+end Loop
+...
+App --> SDK: endHandover()\nending session
+@enduml
+
+</details>
+
+## Usage
+
 ### _Activating Handover_
 Handover activation is done by selecting the "chat" channel on response quick options.
 
@@ -54,7 +98,7 @@ That can be done by using the request provided callback.
     }
     ```
 
-### _Ending Handover session_
+### _Ending Handover Session_
 At any time the app can end the `Handover session` using the `nanoAccess.endHandover()`.    
 Ending Handover chat can be triggered by user predefined request format, or by agent (app).
 
@@ -89,3 +133,7 @@ public void onChatHandoverInput(@NonNull StatementRequest statementRequest) {
     
     ...
 }
+```
+
+## Basic Sample
+> **_Follow instruction in the following link: [ConversationDemo](https://github.com/bold360ai/Bold360ai-Android-SDK-Samples/tree/master/ConversationDemo) sample_**
