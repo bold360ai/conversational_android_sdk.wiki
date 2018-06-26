@@ -21,10 +21,11 @@ switch (channeling.getType()) {
                 presentor = new NRCustomScriptChannelPresentor(context);
                 break;
         }
+```
 
+## Build the url for presenting the web page for our form:
 
-// Build the url for presenting the web page for our form:
-
+```java
 Uri.Builder channelUri = new Uri.Builder();
         channelUri.scheme("http").authority("dev4.nanorep.com");
         String url = null;
