@@ -54,6 +54,14 @@ Uri.Builder channelUri = new Uri.Builder();
         mUrl = url == null ? channelUri.toString() : url;
 ```
 
+## Report Channeling API:
+
+if there is a session the engine will use it to  send "escalate" API, else the engine will use regular channel reporting
+```java
+reportChanneling(NRQueryResult nrQueryResult, NRChanneling channeling)
+```
+
+
 ## Linked Articles
 ___
 
