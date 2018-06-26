@@ -58,7 +58,7 @@ Uri.Builder channelUri = new Uri.Builder();
 
 if there is a session the engine will use it to  send "escalate" API, else the engine will use session-less channel reporting
 ```java
-reportChanneling(NRQueryResult nrQueryResult, NRChanneling channeling)
+Nanorep.getInstance().reportChanneling(NRQueryResult nrQueryResult, NRChanneling channeling)
 ```
 
 
