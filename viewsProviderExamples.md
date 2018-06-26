@@ -1,6 +1,42 @@
 ## Nanorep views examples
 
-### dislikeDialogLayout
+### Searchbar layout
+
+```xml
+<LinearLayout
+    ...>
+
+    <LinearLayout
+        android:id="@+id/searchBarLayout"
+        ...>
+
+        <EditText
+            android:id="@+id/searchText"
+            ... />
+
+        <ImageButton
+            android:id="@+id/searchButton"
+            .../>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/labelLayout"
+        ...>
+
+        <ImageButton
+            android:id="@+id/search_bar_back_button"
+            .../>
+
+
+        <TextView
+            android:id="@+id/search_bar_label_name_textView"
+            .../>
+
+    </LinearLayout>
+```
+
+### DislikeDialogLayout
 
 ```xml
 <LinearLayout 
@@ -39,8 +75,9 @@
 ```
 
 ### likeViewLayout
+
 ```xml
-<LinearLayout 
+<LinearLayout
     ...>
 
     <TextView
@@ -84,9 +121,10 @@
 </LinearLayout>
 ```
 
-### 
+### Article layout
+
 ```xml
-<RelativeLayout 
+<RelativeLayout
     ...>
 
     <RelativeLayout
@@ -145,7 +183,29 @@
 </RelativeLayout>
 ```
 
-## ResultsViewLayout
+### Article title layout
+
+```xml
+<LinearLayout
+    android:id="@+id/titleLayout"
+    ...>
+
+    <TextView
+        android:id="@+id/titleTextView"
+        .../>
+
+    <ImageButton
+        android:id="@+id/shareButton"
+        .../>
+
+    <ImageButton
+        android:id="@+id/unFoldButton"
+        .../>
+</LinearLayout>
+```
+
+## Menu view layout
+
 ```xml
 <FrameLayout
     ...>
@@ -172,7 +232,8 @@
 
 ```
 
-## LabelItemTitleView
+## Menu Item Layout
+
 ```xml
 <LinearLayout
     ...>
@@ -197,5 +258,22 @@
             android:id="@+id/unFoldButton"
             ... />
     </LinearLayout>
+</LinearLayout>
+```
+
+### confirmation dialog view
+
+```xml
+<LinearLayout
+   ...>
+
+    <TextView
+        android:id="@+id/fragment_dialog_confirm_title"
+        .../>
+
+    <TextView
+        android:id="@+id/fragment_dialog_confirm_text"
+        .../>
+
 </LinearLayout>
 ```

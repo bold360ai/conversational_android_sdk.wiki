@@ -62,6 +62,10 @@ myViewsProvider = new SearchViewsProvider() {
 
 ## Views override options
 
+### Search bar layout
+
+`int getSearchBarLayout()`
+
 ### Dislike dialog view
 
 `int getDislikeDialogLayout()`
@@ -77,6 +81,8 @@ myViewsProvider = new SearchViewsProvider() {
 ### Article view
 
 `int getArticleLayout()`
+
+`int getArticleTitleLayout()`
 
 ### Menu's design
 
@@ -117,9 +123,7 @@ Follow the next [example](viewsProviderControllerExample) as a reference.
 
 ## Data Classes
 
-`ConfirmationDialogText getConfirmationDialogText (String languageCode)`- Set the confirmation dialogs texts by languageCode
-
-NOTE: Get Nanorep defualt texts by ConfirmationDialogText.getDefaultData()
+`ConfirmationDialogText getConfirmationDialogText (String kbLanguageCode)`- Set the confirmation dialogs texts
 
 ### Id's producer
 
