@@ -79,7 +79,16 @@ ErrorCode and ErrorReason can be on of the following constant values:
 
     Failed statements can be collected by the __**`app`**__, by saving the StatementRequest object, passed on the `NRError.data` filed.
 
-    Collected failed statements can be reposted, when the conditions, enables it. Post of StatementRequest objects can be done with the [__NanoAccess__](#nanoAccess) object,which provided on the Nanorep conversation initialization.
+    Collected failed statements can be reposted, when the conditions, enables it.   
+Post of StatementRequest, can be done with the [__NanoAccess__](#nanoAccess) interface.
+    ```java
+     nanoAccess.postStatement(request, statementResponse);
+    ```
+    > Don't forget to update failed requests with the latest `conversationId`, before posting them, to prevent 
+    failures.
+    ```java
+    request.conversationId(conversationId)
+    ```
    
 
 * #### ConnectionException

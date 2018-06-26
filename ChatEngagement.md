@@ -42,9 +42,20 @@ This method is useful for re-posting of failed statements. Since their visual di
 
 ``` java
 nanoAccess.postStatement(statementRequest, onStatementResponseCallback)
-
 ```
 - __statementRequest -__ The request to post.
 - __onStatementResponse -__ The callback implementation, for handling the response. Here the __**`app`**__ can provide a different response handling, or use the ConversationFragment provided handling, by calling, `conversationFragmentInstance.onResponse(statementResponse)`. [more...](#nanoPost)
  
  ___
+
+ ## Statement Scopes
+Statements request/response has a `scope` definition.   
+By default `scope = StatementScope.NanoBotScope()`.   
+According to scope definition reposted failed requests, are identified properly.   
+Scopes can also be used to define, different behavior or different look, to the requests/responses under a certain scope.   
+_Currently_, scopes can only indicate if a request/response was done as [`Handover`](ChatHandover) or not.
+
+### Available Scopes:
+- **_LiveHandoverScope_** - Indicate request/response under `Handover session`.
+- **_SystemScope_** - Can be used by the app to inject messages to the user, that are not `Bot` nor `live agent` messages.
+- **_NanoBotScope_** - Restricted to SDK use only. Marks requests that are passed to the bot, and responses that are returned from it.

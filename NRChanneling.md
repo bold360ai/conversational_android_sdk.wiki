@@ -12,11 +12,18 @@
 
 ```java
 public enum NRChannelingType {
-        PhoneNumber,
-        OpenCustomURL,
-        CustomScript,
-        ContactForm,
-        ChatForm
+    PhoneNumber,
+    OpenCustomURL,
+    CustomScript,
+    ContactForm,
+    ChatForm
+}
+
+@IntDef({ChannelCode.PHONE, ChannelCode.CHAT_FORM, ChannelCode.CONTACT_FORM})
+@interface ChannelCode {
+    int PHONE = 5;
+    int CHAT_FORM = 3;
+    int CONTACT_FORM = 1;
 }
 ```
 

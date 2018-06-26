@@ -1,0 +1,31 @@
+@startuml
+
+Actor User
+participant Chat
+participant SDK
+participant App
+
+Actor Agent
+
+User -> Chat: select "chat" channel
+Chat -> SDK: start Handover session
+SDK --> App: onInitializeChatHandover()\nHandover session started
+...
+App -> Chat: injectResponse("waiting for agent..",\nStatementScope.SystemScope())
+App -> Chat: injectResponse("Hello, how can i help?",\nStatementScope.HandoverScope)
+...
+Loop Chatting with Agent
+|||
+User --> Chat: typing request to agent
+Chat -> SDK: postRequest(StatementRequest)
+SDK --> App: onChatHandoverInput()\nrequest to agent
+App --> Agent: handle request
+activate Agent
+Agent --> App: response
+deactivate Agent
+App -> Chat: injectResponse("response from agent...",\nStatementScope.HandoverScope)
+|||
+end Loop
+...
+App --> SDK: endHandover()\nending session
+@enduml

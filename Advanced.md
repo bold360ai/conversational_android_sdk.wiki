@@ -21,10 +21,11 @@ switch (channeling.getType()) {
                 presentor = new NRCustomScriptChannelPresentor(context);
                 break;
         }
+```
 
+## Build the url for presenting the web page for our form:
 
-// Build the url for presenting the web page for our form:
-
+```java
 Uri.Builder channelUri = new Uri.Builder();
         channelUri.scheme("http").authority("dev4.nanorep.com");
         String url = null;
@@ -52,6 +53,14 @@ Uri.Builder channelUri = new Uri.Builder();
         }
         mUrl = url == null ? channelUri.toString() : url;
 ```
+
+## Report Channeling API:
+
+if there is a session the engine will use it to  send "escalate" API, else the engine will use regular channel reporting
+```java
+reportChanneling(NRQueryResult nrQueryResult, NRChanneling channeling)
+```
+
 
 ## Linked Articles
 ___

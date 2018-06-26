@@ -1,4 +1,3 @@
-<link rel='stylesheet' href='style/styles.css'/>
 
 ## _Carousel element_
 
