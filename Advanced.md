@@ -56,7 +56,7 @@ Uri.Builder channelUri = new Uri.Builder();
 
 ## Report Channeling API:
 
-if there is a session the engine will use it to  send "escalate" API, else the engine will use regular channel reporting
+if there is a session the engine will use it to  send "escalate" API, else the engine will use session-less channel reporting
 ```java
 reportChanneling(NRQueryResult nrQueryResult, NRChanneling channeling)
 ```
