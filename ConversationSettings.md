@@ -95,6 +95,10 @@ _Feature can be enabled/disabled in "Console"._
     <img alt='datestamp-today' src='images/datestamp-2.png' width=50%/>
     ---
 
+<!-- * setReadMoreThreshold - Defines the length of an incoming bubble. 
+If the incoming bubble has more chars, it will have a "read more" button which will open the article in a new window.
+The available rage for the threshold is: 320 (default) to 640 chars.
+`setReadMoreThreshold(320)`-->
 
 * __AskAgent__ - Configure if conversation supports converting with "Live agent".   
 Feature can be enabled:   
