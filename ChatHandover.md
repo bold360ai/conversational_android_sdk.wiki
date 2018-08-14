@@ -56,6 +56,7 @@ Once Handover was initialized, the app will be notified with `ConversationListen
 At this point the app can inject statements to the chat as Live agent or as System.
 Statements can also be in HTML format.
 
+<a id="messages-injection"></a>  
 #### <U>Injection of system messages:</U>
 Messages should be of type String and can contain simple strings or complicated HTML format strings.   
 
