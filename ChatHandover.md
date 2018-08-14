@@ -54,6 +54,7 @@ Handover activation is done by selecting the "chat" channel on response quick op
 >   
 Once Handover was initialized, the app will be notified with `ConversationListener.onInitializedChatHandover()` event, that Handover state is ready.   
 At this point the app can inject statements to the chat as Live agent or as System.
+Statements can also be in HTML format.
 
 #### <U>Injection of system messages:</U>
 ```java
