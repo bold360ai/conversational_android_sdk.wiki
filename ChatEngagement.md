@@ -35,6 +35,10 @@ Statements can be injected to the chat with or without chat element indication, 
     ``` 
 ___
 
+**Messages and statements can also be injected to the chat as System messages or as responses.**   
+[read more...](ChatHandover#Injection-of-system-messages)    
+
+___ 
 
 ### Statement Posting
 Posting a StatementRequest object strait to engine handling, without creating the ui display.
