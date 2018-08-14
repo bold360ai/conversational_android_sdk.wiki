@@ -57,6 +57,8 @@ At this point the app can inject statements to the chat as Live agent or as Syst
 Statements can also be in HTML format.
 
 #### <U>Injection of system messages:</U>
+Messages should be of type String and can contain simple strings or complicated HTML format strings.   
+
 ```java
 conversationFragment.injectResponse("Starting live chat please wait for agent to connect...", 
                                     StatementScope.SystemScope()); 
