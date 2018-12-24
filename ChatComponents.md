@@ -236,6 +236,11 @@ It displays list of items each has multiple options. [read more..](CarouselEleme
 
 ---
 
+### _Feedback element_
+Enables the user to give positive/negative feedback while chat in progress. [read more..](Feedback)
+
+---
+
 <sub>__**More to come...**__</sub> 
 
 
