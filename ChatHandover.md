@@ -155,7 +155,8 @@ public void onFileUploadClicked() {
 ```
 
 #### Upload view customization
-In order to change the file upload icon, override the next method from the `ConversationViewsProvider`:
+
+In order to change the file upload icon, override the next method from the `ConversationViewsProvider` interface:
 
 ```java
 @Override
@@ -164,9 +165,10 @@ public Drawable getFileUploadImage(Context context) {
 }
 ```
 
->Note: If the above is overrided and return `null`, the upload icon won't be shown
+> Note: If no image should be displayed, one should override this method and return `null`.
 
 ### _Agent Typing event_
+
 In order to control the agent typing view, one should use the next `NanoAccess` method:
 
 ```java
@@ -206,5 +208,29 @@ private void agentResponseSimulation(final boolean typingIndication) {
         }
     }
 ```
+
+#### Agent typing view customization
+
+The `AgentTypingView` extands a class called `AgentTypingSettingsProvider`, Which includes the following setters:
+
+- `setMargins(top :Int?, left: Int?, right: Int?, bottom: Int?)` - in order to set the margins of the view, the parameters are Nullable.
+- `setCompoundText(String compound text)` - sets the compound text (in addition to the drawable)
+- `setCompoundDrawableRes(Drawable compoundDrawableRes)` - where
+`compoundDrawableRes` can be a vector drawable which will be animated at the view.
+
+> Note: If no drawable should be displayed, one should override this method and return `null`.
+
+In order to customize the `AgentTypingView`, override the next method from the `ConversationViewsProvider` interface:
+
+```java
+  @Override
+        public AgentTypingSettingsProvider getAgentTypingSettingsProvider() {
+            AgentTypingSettingsProvider agentTypingSettingsProvider = new AgentTypingSettingsProvider();
+            agentTypingSettingsProvider.setCompoundText("Agent is typing");
+            agentTypingSettingsProvider.setCompoundDrawableRes(R.drawable.agent_typing_vector_drawable);
+            return agentTypingSettingsProvider;
+        }
+```
+
 ## Basic Sample
 > **_Follow instruction in the following link: [ConversationDemo](https://github.com/bold360ai/Bold360ai-Android-SDK-Samples/tree/master/ConversationDemo) sample_**
