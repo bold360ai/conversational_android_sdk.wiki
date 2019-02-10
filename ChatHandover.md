@@ -108,9 +108,9 @@ if(callback != null){
 }
 ```
 
-#### Agent Read Varefication
+#### Agent Read Verification
 
-In order update the bubble status with the read varification status, use the next function from the `NanoAccess` instance:
+In order to update the bubble status when the agent read the message, without passing a response yet, use the next function from the `NanoAccess` instance:
 
 `nanoAccess.updateRequestStatus(statementRequest, StatusOk)`
 
@@ -155,97 +155,52 @@ public void onChatHandoverInput(@NonNull StatementRequest statementRequest) {
 
 ### _File Upload_
 
-While in handover process, there is a support for uploadFile.
-When the session starts the file upload icon is being shown.
-
- ```xml
-<img alt='Handover channel' src='images/handover-fileUpload.png' width=50%/>
- ```
-
-The user's click event is being passed to the app by the next `ChatEventListener` method:
-
-```java
-@Override
-public void onFileUploadClicked() {
-    Toast.makeText(getContext(), "Handle file upload event",Toast.LENGTH_SHORT).show();
-}
-```
+While in handover chat state, we enable support for file upload. When the session starts the file upload icon appears next to the snd button. Currently we support only passage of the file upload event. the actual upload should be implemented by the app.
+The event is passed to `ChatEventListener.onFileUploadClicked` implementation.
 
 #### Upload view customization
 
-In order to change the file upload icon, override the next method from the `ConversationViewsProvider` interface:
+The upload icon is configurable and can be changed, by overriding the following method on `ConversationViewsProvider`:
 
 ```java
 @Override
 public Drawable getFileUploadImage(Context context) {
-    return getContext().getResources().getDrawable(R.drawable.ib_attach);
+    return someDrawable;
 }
 ```
 
-> Note: If no image should be displayed, one should override this method and return `null`.
+> Note: In order to disable the upload feature, provide `null` as icon drawable.
 
-### _Agent Typing event_
+### _Agent Typing indication_
 
-In order to control the agent typing view, one should use the next `NanoAccess` method:
-
-```java
-fun updateTypingState(isAgentTyping: Boolean)
-```
-
->Usage example:
+In order to notify the SDK of agent typing and display the typing UI, use `updateTypingState` method with `NanoAccess` reference.
 
 ```java
-// Agent Typing simulation
-private void agentResponseSimulation(final boolean typingIndication) {
+//to indicate agent is currently typing
+nanoAccess.updateTypingState(true);
 
-        // Present typing indication
-        if (typingIndication) {
-            nanoAccess.updateTypingState(true);
-        }
+// agent stopped typing
+nanoAccess.updateTypingState(false);
 
-        if (conversationFragment != null && conversationFragment.get() != null) {
-            View view = conversationFragment.get().getView();
-
-            if (view != null) {
-                view.postDelayed(new Runnable() {
-                    @Override
-                    public void run() {
-                        if (conversationFragment.get() != null) {
-                            conversationFragment.get().injectResponse("Hey, my name is Bob, how can I help?",
-                                    StatementScope.HandoverScope());
-
-                            // Hide typing indication
-                            if (typingIndication) {
-                                nanoAccess.updateTypingState(false);
-                            }
-                        }
-                    }
-                }, 3000);
-            }
-        }
-    }
 ```
 
 #### Agent typing view customization
 
-The `AgentTypingView` extands a class called `AgentTypingSettingsProvider`, Which includes the following setters:
-
-- `setMargins(top :Int?, left: Int?, right: Int?, bottom: Int?)` - in order to set the margins of the view, the parameters are Nullable.
-- `getAgentTypingText(Context context)` - sets the compound text (in addition to the drawable)
-- `getAgentTypingDrawable(Drawable compoundDrawableRes)` - where
-`compoundDrawableRes` can be a vector drawable which will be animated at the view.
-
-> Note: If no drawable should be displayed, one should override this method and return `null`.
-
-In order to customize the `AgentTypingView`, override the next method from the `ConversationViewsProvider` interface:
+Agent typing view can be customised by the app, by providing a `AgentTypingSettingsProvider` object in `ConversationViewsProvider`.  
+The following can be changed: margins, gravity, typing drawable, typing text.
+* Typing indication can appear with both text and image or one of the above.   
+Typing drawable - provided as drawable resource id. We support both vector drawable and regular drawable. If provided value is `null`, no image will be displayed.
 
 ```java
-  @Override
-        public AgentTypingSettingsProvider getAgentTypingSettingsProvider() {
-            AgentTypingSettingsProvider agentTypingSettingsProvider = new AgentTypingSettingsProvider();
-            agentTypingSettingsProvider.getAgentTypingDrawable(R.drawable.agent_typing_vector_drawable);
-            return agentTypingSettingsProvider;
-        }
+// applying settings for the agent typing view.
+@Override
+public AgentTypingSettingsProvider getAgentTypingSettingsProvider() {
+    AgentTypingSettingsProvider agentTypingSettingsProvider = new AgentTypingSettingsProvider();
+    agentTypingSettingsProvider.setCompoundDrawable(R.drawable.ic_more_horiz_black_24dp);
+    agentTypingSettingsProvider.setMargins(0,0,0, 105);
+    agentTypingSettingsProvider.setCompoundText("please wait");
+    return agentTypingSettingsProvider;
+}
 ```
 
 ## Basic Sample
