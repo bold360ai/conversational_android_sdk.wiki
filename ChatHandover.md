@@ -139,5 +139,72 @@ public void onChatHandoverInput(@NonNull StatementRequest statementRequest) {
 }
 ```
 
+### _File Upload_
+While in handover process, there is a support for uploadFile.
+When the session starts the file upload icon is being shown.
+
+<img alt='Handover channel' src='images/handover-fileUpload.png' width=50%/>   
+
+The user's click event is being passed to the app by the next `ChatEventListener` method:
+ 
+ ```java
+ @Override
+public void onFileUploadClicked() {
+    Toast.makeText(getContext(), "Handle file upload event",Toast.LENGTH_SHORT).show();
+}
+```
+
+#### Upload view customization
+In order to change the file upload icon, override the next method from the `ConversationViewsProvider`:
+
+```java
+@Override
+public Drawable getFileUploadImage(Context context) {
+    return getContext().getResources().getDrawable(R.drawable.ib_attach);
+}
+```
+
+>Note: If the above is overrided and return `null`, the upload icon won't be shown
+
+### _Agent Typing event_
+In order to control the agent typing view, one should use the next `NanoAccess` method:
+
+```java
+fun updateTypingState(isAgentTyping: Boolean)
+```
+
+>Usage example:
+
+```java
+// Agent Typing simulation
+private void agentResponseSimulation(final boolean typingIndication) {
+
+        // Present typing indication
+        if (typingIndication) {
+            nanoAccess.updateTypingState(true);
+        }
+
+        if (conversationFragment != null && conversationFragment.get() != null) {
+            View view = conversationFragment.get().getView();
+
+            if (view != null) {
+                view.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (conversationFragment.get() != null) {
+                            conversationFragment.get().injectResponse("Hey, my name is Bob, how can I help?",
+                                    StatementScope.HandoverScope());
+
+                            // Hide typing indication
+                            if (typingIndication) {
+                                nanoAccess.updateTypingState(false);
+                            }
+                        }
+                    }
+                }, 3000);
+            }
+        }
+    }
+```
 ## Basic Sample
 > **_Follow instruction in the following link: [ConversationDemo](https://github.com/bold360ai/Bold360ai-Android-SDK-Samples/tree/master/ConversationDemo) sample_**
