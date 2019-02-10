@@ -241,6 +241,11 @@ Enables the user to give positive/negative feedback while chat in progress. [rea
 
 ---
 
+### Tips:
+
+1. How to Customize Chat elements UI, not only by `ConversationViewsProvider`. [read more..](DynamicBubbleChange)
+
+
 <sub>__**More to come...**__</sub> 
 
 
