@@ -242,6 +242,7 @@ interface CarouselItemsContainer : OptionsContainer<MultiAnswerItem> {
     fun setOptionsTextSize(textSize: Float) {}
     fun setOptionsTextStyle(color: Int = -1, fontName: String? = null) {}
     fun setOptionsBackground(background:Drawable?){}
+    fun setOptionsLineCount(count:Int){}
     fun overrideOptionsLayoutResource(@LayoutRes optionLayoutRes: Int?) {}
     fun setInfoTextStyle(color: Int = -1, fontName: String? = null) {}
     fun setInfoTextAlignment(@CarouselItemInfoAlignment alignment: Long) {}
@@ -272,6 +273,7 @@ In order to change the default provided UI component for the *Items* section, th
             itemsContainer.setOptionsBackground(getResources().getDrawable(R.drawable.c_item_option_back));
             itemsContainer.setOptionsTextStyle(Color.parseColor("#5EC4B6"), null);
             itemsContainer.setOptionsTextSize(16);
+            itemsContainer.setOptionsLineCount(2);
 
             // background for each item in the list.
             itemsContainer.setItemBackground(getResources().getDrawable( R.drawable.bkg_bots));
@@ -316,7 +318,15 @@ In order to change the default provided UI component for the *Items* section, th
         ...
     }
     ```
+
+* Carousel's item internal options should be configured with the same line count. Defaults to line count = 1.   
+In order to change the line count (same for all options) use `CarouselItemsContainer.setOptionsLineCount` method.
+
+---
+
 >__**Notice, If items are configured to have a card look, Items background should not be transparent!**__
+
+---
 
 * Carousel item structure can changed, and Items titles can be positioned in the following locations:
     ```kotlin
