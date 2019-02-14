@@ -1,81 +1,74 @@
-# ConversationListener
-A listener interface that enables the application to control the conversation. Enables the application to react to events that are triggered within the conversation SDK, handle errors and activate action according to notifications. 
 
-An implementation of this interface is passed both on nanorep conversation initialization and on instantiation of the NRConversationFragment.
-
-
-```java
-NanoRep.initializeConversation(nrAccount, conversationListenerImpl);
-
-
-
-public interface ConversationListener {
-
-    void onConversationIdUpdated(String conversationId);
-
-    void onConversationTermination(Conversation conversation);
-
-    void onMissingEntities(StatementResponse response, NRConversationEngine.MissingEntitiesHandler handler);
-
-    void handlePersonalInformation(String methodName, NRPrivateInfo privateInfo);
-
-    void onError(@NotNull NRError error);
-
-    void onInitializeChatHandover();
-
-    void onChatHandoverInput(String input);
-
-    void onPhoneNumberNavigation(String phoneNumber);
-
-    boolean onUrlNavigation(String url); // returns weather link could be activated
-
-    void onInAppNavigation(String navTo);
+# Listeners
+## ErrorListener
+Provides the ability to listens to SDK error notifications and react as needed.
+```kotlin
+interface ErrorListener{
+    fun onError(error: NRError){}
 }
 ```
+NRError contains the following: code, reason, message and data object.
+The last may contain whatever value that needed for handling the error, or some extra details regarding the error.
 
-## What and Why
-- **onConversationIdUpdated** - once the conversation was initialized, a conversation creation API is posted to the server, and if all succeeded, the outcome is a ConversationId. This id is needed for all other requests to the server. The conversation id is passed to the application on the `onConversationIdUpdated` event. Once that event occurred, the [NRConversationFragment](ConversationFragment) can be added to the applications activity.   
-__**Notice,**__ The conversation fragment should not be added more than once. This event may happen more than once, in case the conversationId becomes invalid or expired. So before adding the fragment to the application, make sure it was not added before.
-    ```java
-    @Override
-    public void onConversationIdUpdated(String conversationId) {
-        
-        ...
+#### Example: Statement error
+> failed request is considered statement error has the following values:   
+    code = NRError.StatementError   
+    reason = NRError.ConversationNotFound or NRError.ConnectionException   
+    data = StatementRequest (the failed request object)
 
-        FragmentManager fragmentManager = getFragmentManager();
+[<sub>view sample implementation</sub>](https://github.com/bold360ai/Bold360ai-Android-SDK-Samples/blob/master/ConversationDemo/app/src/main/java/com/conversation/demo/MainActivity.java#L513)  
 
-        // check if the fragment can be added, by validating the state of the fragmentManager
-        // and if the fragment was not already in the backstack.
-        if(fragmentManager == null || fragmentManager.isStateSaved() || 
-                        fragmentManager.findFragmentByTag(CONVERSATION_FRAGMENT_TAG) != null) {
-            return;
-        }
-
-        // fragment can be added:
-        conversationFragment = NRConversationFragment.newInstance(new ConversationInjector() {
-            @Override
-            public ConversationListener getListener() {
-                return null;
-            }
-
-            @Override
-            public ConversationViewsProvider getUiProvider() {
-                return null;
-            }
+*This listener is the base for the following listeners.*
 
 
-            @Override
-            public HistoryHandler getHistoryHandler() {
-                return null;
-            }
-        }));
+## ConversationStateListener
+A tool to enable app to "listens" to conversation status changes and action requests.  
+```java
+public interface ConversationStateListener extends ErrorListener {
+    // indicates that conversation was created. requests passed to the SDK should contain the new id.
+    void onConversationIdUpdated(String conversationId);
 
-        fragmentManager.beginTransaction()
-                .replace(R.id.content_main, conversationFragment.get(), CONVERSATION_FRAGMENT_TAG)
-                .addToBackStack(null)
-                .commit();
+    // on termination, enables app to release sources
+    void onConversationTermination(Conversation conversation);
 
-    }
-    ```
+    // a request to provide missing data for the bot get a contexted response.
+    void onMissingEntities(StatementResponse response, NRConversationEngine.MissingEntitiesHandler handler);
 
-<sub>_**more to come...**_</sub>    
+    // a request to provide personal info that will be used in the response display 
+    void handlePersonalInformation(String methodName, NRPrivateInfo privateInfo);
+
+    // indicates that live session was requested. 
+    void onInitializeChatHandover();
+
+    // passes request from the user to the live agent
+    void onChatHandoverInput(StatementRequest statementRequest);
+
+}
+```
+[<sub>view sample implementation</sub>](https://github.com/bold360ai/Bold360ai-Android-SDK-Samples/blob/master/ConversationDemo/app/src/main/java/com/conversation/demo/MainActivity.java#L357)   
+
+
+This listener is passed to the SDK on conversation initialization.
+```java
+NanoRep.initializeConversation(nrAccount, conversationStateListenerImpl);
+```
+
+## ConversationEventListener
+
+Listener to chat UI events and actions that needs apps further handling.
+```kotlin
+interface ChatEventListener : ErrorListener {
+
+    // phone call was requested
+    fun onPhoneNumberNavigation(phoneNumber: String)
+
+    // Url link was selected: returns true if was handled
+    fun onUrlNavigation(url: String): Boolean  
+
+    // Chat ui is loaded and ready for interactions.
+    fun onChatLoaded()
+
+}
+```
+[<sub>view sample implementation</sub>](https://github.com/bold360ai/Bold360ai-Android-SDK-Samples/blob/master/ConversationDemo/app/src/main/java/com/conversation/demo/MainActivity.java#L600)
+   
