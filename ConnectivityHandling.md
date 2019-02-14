@@ -1,16 +1,10 @@
 
 # Connectivity Changes
 
-Connectivity changes may influance the regular conversation creation flow.
-
-### __Online conversation creation flow:__   
-NanoRep initialized and __**`app`**__ recieves, 'onConversationIdUpdated' event, with the newely created conversation Id.   
-now the ConversationFragment can be created.
-If on some point device lost connectivity, posted queries will raise errors with `errorCode = NRError.StatementError` and `reason = NRError.ConnectionException`.    
-Once device regained connectivity, the __**`app`**__ don't need to activate conversation creation, it only needs to post failed statements. failed statement conversationId, should not be changed in this scenario.
+Connectivity changes may influence the regular conversation creation flow.
 
 ### __Offline conversation creation flow:__
-If the device is offline, the conversation won't be created. __**`app`**__ will be notified with an error. Error will have, `errorCode = NRError.ConversationCreationError`.
+While Chat fragment creation recommendation is to be performed on `onConversationIdUpdated` event, this event won't be raised in case there's no connectivity, since conversation creation will fail. 
 in this scenario, __**`app`**__ can decide if it still needs to open the ConversationFragment. usually if History is supported. User can than see previous conversation elements and try to post new one.   
 While offline posted queries, will raise errors with `errorCode = NRError.StatementError` and `reason = NRError.ConversationNotFound`.   
 

@@ -1,21 +1,24 @@
-# SDK listeners
 
+# Listeners
 ## ErrorListener
 Provides the ability to listens to SDK error notifications and react as needed.
->Usage example: Collection of failed requests while offline and try to re-post them after re-connection.   
-
 ```kotlin
 interface ErrorListener{
     fun onError(error: NRError){}
 }
 ```
-NRError object contains: code, reason, message and may contain an extra data, if needed, for error handling.
->for example: failed statement error can have the following values:   
+NRError contains the following: code, reason, message and data object.
+The last may contain whatever value that needed for handling the error, or some extra details regarding the error.
+
+#### Example: Statement error
+> failed request is considered statement error has the following values:   
     code = NRError.StatementError   
     reason = NRError.ConversationNotFound or NRError.ConnectionException   
     data = StatementRequest (the failed request object)
 
-This listener is the base for the following listeners.   
+[<sub>view sample implementation</sub>](https://github.com/bold360ai/Bold360ai-Android-SDK-Samples/blob/master/ConversationDemo/app/src/main/java/com/conversation/demo/MainActivity.java#L513)  
+
+*This listener is the base for the following listeners.*
 
 
 ## ConversationStateListener
@@ -42,34 +45,30 @@ public interface ConversationStateListener extends ErrorListener {
 
 }
 ```
+[<sub>view sample implementation</sub>](https://github.com/bold360ai/Bold360ai-Android-SDK-Samples/blob/master/ConversationDemo/app/src/main/java/com/conversation/demo/MainActivity.java#L357)   
 
-An implementation is passed to the SDK on conversation initialization.
+
+This listener is passed to the SDK on conversation initialization.
 ```java
 NanoRep.initializeConversation(nrAccount, conversationStateListenerImpl);
 ```
 
-
->_Tip:_ Conversation fragment can be created on the `onConversationIdUpdated` event, which indicates that the conversation session was created and ready.
-  [_**make sure to open the fragment only once.**_]
-
 ## ConversationEventListener
 
-Listener to chat UI events.
+Listener to chat UI events and actions that needs apps further handling.
 ```kotlin
 interface ChatEventListener : ErrorListener {
 
+    // phone call was requested
     fun onPhoneNumberNavigation(phoneNumber: String)
 
-    fun onUrlNavigation(url: String): Boolean  // returns true if link could be activated
+    // Url link was selected: returns true if was handled
+    fun onUrlNavigation(url: String): Boolean  
 
-    fun onInAppNavigation(navTo: String)
-
+    // Chat ui is loaded and ready for interactions.
     fun onChatLoaded()
 
 }
 ```
->**Notice, `onChatLoaded` is fired when the conversation UI was fully loaded and is ready to receive inputs.   
-Once loaded, app can inject requests/responses to the chat screen.**   
-Injections that will be done prior to this event will fail.
-
+[<sub>view sample implementation</sub>](https://github.com/bold360ai/Bold360ai-Android-SDK-Samples/blob/master/ConversationDemo/app/src/main/java/com/conversation/demo/MainActivity.java#L600)
    
