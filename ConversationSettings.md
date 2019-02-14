@@ -100,13 +100,10 @@ If the incoming bubble has more chars, it will have a "read more" button which w
 The available rage for the threshold is: 320 (default) to 640 chars.
 `setReadMoreThreshold(320)`-->
 
-* __AskAgent__ - Configure if conversation supports converting with "Live agent".   
-Feature can be enabled:   
+## <U>Known Issues:</U>
 
-    __*On "Console":*__  
-    <img alt='console-ask-agent' src='images/console-ask-agent.png' width='85%'/> 
-
-    __*On custom settings:*__    
-    `enableLiveAgent(enable)`
-
-
+- In case the "Ask an agent" checkbox is enabled in the console, 
+<img alt='console-ask-agent' src='images/console-ask-agent.png' width='85%'/>    
+some requests to the bot will display "Ask an agent" option that can be selected by pressing or by typing. Posting this option to the server will return an error and the request will be displayed with failed status. sequential requests for about 2-3 minutes after that will also get an "error" and will be marked as failed requests.
+   
+    <img alt='ask-an-agent-option' src='images/Ask-an-agent.png' width='55%'/> 

@@ -68,11 +68,7 @@ Statements can also be in HTML format.
 Messages should be of type String and can contain simple strings or complicated HTML format strings.
 
 ```java
-conversationFragment.injectResponse("Starting live chat please wait for agent to connect...", StatementScope.SystemScope());
-
-//or in case the handover is not possible due to connection problems:
-
-conversationFragment.injectResponse("Failed to initiate live chat, please check your internet connection", StatementScope.SystemScope());
+conversationFragment.injectSystem("Starting live chat please wait for agent to connect...");
 ```
 
 #### <U>Injection of agent messages:</U>
@@ -88,31 +84,28 @@ The `statementRequest` object contains the same data as regular `Bot` request.
 To get the request text use `statementRequest.getText()`.
 
 __*App should notify the SDK regarding `Handover request` status.*__
-That can be done by using the request provided callback.
+1. In order to update the bubble status when the agent read the message, without passing a response yet, use `nanoAccess.updateRequestStatus(request: StatementRequest, @StatementStatus status: Int)`   
+`nanoAccess.updateRequestStatus(statementRequest, StatusOk);`   
+
+2. using the request provided callback.
 
 - If request failed, like in case the request couldn't be delivered to a live agent, use the `callback.onError` to pass error indication to the SDK.
 
-```java
-OnStatementResponse callback = statementRequest.getCallback();
-if(callback != null) {
-    callback.onError(new NRError(NRError.LiveStatementError, NRError.ConnectionException, statementRequest));
-}
-```
+    ```java
+    OnStatementResponse callback = statementRequest.getCallback();
+    if(callback != null) {
+        callback.onError(new NRError(NRError.LiveStatementError, NRError.ConnectionException, statementRequest));
+    }
+    ```
 
 - If request successfully passed to a live agent, and a response is ready to be delivered, use `callback.onResponse` to pass the response to the SDK.
 
-```java
-OnStatementResponse callback = statementRequest.getCallback();
-if(callback != null){
-    callback.onResponse(new StatementResponse(responseText, statementRequest));
-}
-```
-
-#### Agent Read Verification
-
-In order to update the bubble status when the agent read the message, without passing a response yet, use the next function from the `NanoAccess` instance:
-
-`nanoAccess.updateRequestStatus(statementRequest, StatusOk)`
+    ```java
+    OnStatementResponse callback = statementRequest.getCallback();
+    if(callback != null){
+        callback.onResponse(new StatementResponse(responseText, statementRequest));
+    }
+    ```
 
 ### _Ending Handover Session_
 
@@ -197,7 +190,7 @@ Typing drawable - provided as drawable resource id. We support both vector drawa
 public AgentTypingSettingsProvider getAgentTypingSettingsProvider() {
     AgentTypingSettingsProvider agentTypingSettingsProvider = new AgentTypingSettingsProvider();
     agentTypingSettingsProvider.setCompoundDrawable(R.drawable.ic_more_horiz_black_24dp);
-    agentTypingSettingsProvider.setMargins(0,0,0, 105);
+    agentTypingSettingsProvider.setMargins(0,0,0, 50); // dp values
     agentTypingSettingsProvider.setCompoundText("please wait");
     return agentTypingSettingsProvider;
 }
