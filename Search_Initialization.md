@@ -105,7 +105,12 @@ ___
 AccountParams accountParams = new AccountParams("nanorep", "English");
 Nanorep.initialize(accountParams)
 Nanorep.getInstance().setWidgetListener(new Nanorep.NanoRepWidgetListener() {
-               @Override
+
+            @Override
+            public void onError(NRError error) {
+            }
+
+            @Override
             public void onConfigurationFetched() {
             }
 
@@ -140,6 +145,8 @@ Nanorep.getInstance().setWidgetListener(new Nanorep.NanoRepWidgetListener() {
             }
         });
 ```
+>Note: All errors occurs at the SDK (except the `InitializationFailure`) are being passed to the app handling by the `onError` method.
+
 
 __*Start the Nanorep UI:*__
 ___
