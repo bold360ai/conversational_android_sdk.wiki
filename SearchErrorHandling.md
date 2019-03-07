@@ -20,7 +20,7 @@ public static NRError error(String domain, int code, String description) {
         NRError error = new NRError();
         error.setDomain(domain);
         error.setCode(code);
-        error.setmDescription(description);
+        error.setDescription(description);
         return error;
     }
 ```
