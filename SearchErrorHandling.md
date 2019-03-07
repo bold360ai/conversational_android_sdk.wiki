@@ -1,6 +1,6 @@
 # Error handling
 
-While chat takes place, errors can be raised by every component of the SDK.  
+While chat takes place, errors can be raised by every component of the Search SDK.  
 Communication errors, requests errors, search errors, etc.
 Errors are passed to the _**`app`**_ through the WidgetListener implementation.
 
@@ -25,8 +25,7 @@ public static NRError error(String domain, int code, String description) {
     }
 ```
 
-Error Codes:
-At the search SDK there are the following:
+Error Codes available at the Search SDK:
 ```java
 @IntDef({NRErrorCodes.CONNECTION, NRErrorCodes.SESSION, NRErrorCodes.RESPONSE, NRErrorCodes.FETCH_DATA, NRErrorCodes.FEEDBACK, NRErrorCodes.CHANNEL, NRErrorCodes.ARTICLE, NRErrorCodes.FORM})
 public @interface NRErrorCodes {
