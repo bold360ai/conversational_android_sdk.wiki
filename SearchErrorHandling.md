@@ -1,11 +1,11 @@
 # Error handling
 
-While chat takes place, errors can be raised by every component of the conversation.  
-Communication errors, requests errors, conversation errors, etc.
-Errors are passed to the _**`app`**_ through the ConversationListener implementation.
+While chat takes place, errors can be raised by every component of the SDK.  
+Communication errors, requests errors, search errors, etc.
+Errors are passed to the _**`app`**_ through the WidgetListener implementation.
 
 ``` java
-public interface ConversationListener {
+public interface Nanorep.NanoRepWidgetListener {
     ...
     void onError(@NotNull NRError error);
     ...
@@ -15,12 +15,14 @@ public interface ConversationListener {
 Errors are represented by **NRError** class.   
 The cause for the error and the relevant action activation, can be established by checking the errorCode and the errorReason. 
 
-``` kotlin
-data class NRError @JvmOverloads constructor(
-    @ErrorCode var errorCode: String = GeneralError,
-    @SerializedName("error")@ErrorReason var reason:String? = null,
-    var description: String?= null,
-    var data: Any? = null ) 
+``` java
+public static NRError error(String domain, int code, String description) {
+        NRError error = new NRError();
+        error.setDomain(domain);
+        error.setCode(code);
+        error.setmDescription(description);
+        return error;
+    }
 ```
 
 Error Codes:
