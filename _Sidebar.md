@@ -52,6 +52,8 @@
 ### Nanorep Search
 [Initializing a Search Widget](Search_Initialization)
 
+[Error handling](SearchErrorHandling)
+
 [Forms a Search Widget](search_forms)
 
 [Search like view customization](Search_likeViewType)
