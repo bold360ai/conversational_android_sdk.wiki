@@ -24,11 +24,11 @@ buildscript {
     }
 
     ext {
-        kotlin_version = '1.2.41'
+        kotlin_version = '1.3.21'
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.2.0-alpha14'
+        classpath 'com.android.tools.build:gradle:3.3.2'
         classpath 'com.jfrog.bintray.gradle:gradle-bintray-plugin:1.6'
         classpath 'com.github.dcendents:android-maven-gradle-plugin:1.5'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
@@ -51,8 +51,8 @@ allprojects {
     }
 
     ext {
-        kotlin_version = '1.2.41'
-        androidSupportVer = '27.1.1'
+        kotlin_version = '1.3.21'
+        androidSupportVer = '28.0.0'
     }
 }
 
@@ -71,15 +71,15 @@ repositories {
 }
 
 android {
-    compileSdkVersion 27
-    buildToolsVersion '27.0.3'
+    compileSdkVersion 28
+    buildToolsVersion '28.0.3'
 
     defaultConfig {
         applicationId "nanorep.nanoandroidwidgetdemoapp"
         minSdkVersion 16
-        targetSdkVersion 27
+        targetSdkVersion 28
         versionCode 1
-        versionName "1.8.2"
+        versionName "1.8.5"
     }
     buildTypes {
         release {
@@ -87,12 +87,15 @@ android {
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
+    lintOptions{
+        abortOnError false
+    }
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    api 'com.nanorep.search:ui:1.8.2'
-
+    api project(':ui')
+    compile 'com.nanorep.search:ui:1.8.5'
     implementation "com.android.support:design:$androidSupportVer"
 }
 ```
