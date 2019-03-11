@@ -4,7 +4,7 @@
 ```java
 AccountParams params = new AccountParams(AccountName, KnowledgeBase);
 
-// --- In order to set a starting context use the following: ---
+// --- In order to set a starting context use the following:
 HashMap nrContext = new HashMap<String, String>();
 nrContext.put("ContextKey", "ContextValue");
 params.setContext(nrContext);
