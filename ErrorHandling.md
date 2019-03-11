@@ -119,4 +119,5 @@ Post of StatementRequest, can be done with the [__NanoAccess__](#nanoAccess) int
 * #### ConversationNotFound
     Usually be set as the error <u>Reason</u>. Indicates that the error caused due to an invalid or expired conversation id, provided on server requests. In this case conversation should be recreated. Conversation creation in this scenario will be detected and handled by the engine, and there is no need to force creation by the __**`app`**__.  
 
+> NOTE: Due to an update at the connection Error handling at version 1.8.5, there is a new permission requirement, follow the [setup page](Search_Setup).
    
