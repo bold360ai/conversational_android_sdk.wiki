@@ -58,7 +58,7 @@
 
 [Error handling](SearchErrorHandling)
 
-[Forms a Search Widget](search_forms)
+[Forms](search_forms)
 
 [Search like view customization](Search_likeViewType)
 
