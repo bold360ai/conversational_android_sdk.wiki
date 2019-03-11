@@ -103,6 +103,13 @@ dependencies {
 
 ```java
 AccountParams params = new AccountParams(AccountName, KnowledgeBase);
+
+// *** In order to set a starting context use the following:
+HashMap nrContext = new HashMap<String, String>();
+nrContext.put("ContextKey", "ContextValue");
+params.setContext(nrContext);
+// ***
+
 Nanorep.initialize(accountParams)
 Nanorep.getInstance().setWidgetListener(new Nanorep.NanoRepWidgetListener() {
 
