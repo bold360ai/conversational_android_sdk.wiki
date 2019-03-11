@@ -60,7 +60,7 @@
 
 [Forms](search_forms)
 
-[Search like view customization](Search_likeViewType)
+[Like view customization](Search_likeViewType)
 
 [Customize Views](search_ViewsProvider)
 
