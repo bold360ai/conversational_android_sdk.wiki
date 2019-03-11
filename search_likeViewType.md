@@ -72,7 +72,8 @@ DislikeConfiguration configuration = new DislikeConfiguration(Nanorep.getInstanc
 
 ### Update channels by the user's feedback:
 
-There is an option to update the channels field after the user send feedback using `updateDislikeChanneling()`, Example:
+There is an option to update the channels field after the user send feedback using `updateDislikeChanneling()`.
+> Example:
 
 ```java
 Nanorep.getInstance().updateDislikeChanneling(articleId, false, new OnDataResponse<List<NRChanneling>>() {
