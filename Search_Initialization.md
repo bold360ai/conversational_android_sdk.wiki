@@ -47,14 +47,14 @@ Nanorep.getInstance().setWidgetListener(new Nanorep.NanoRepWidgetListener() {
                 For now it brings only the phone channel control:
 
                 param1:  NRChanneling.NRChannelingTypepublic = PhoneNumber
-                param2: contains the extra data (phonenumber)
+                param2: contains the extra data (phoneNumber)
 
             }
         });
 ```
 >Notes: 
 
-1. All errors occurs at the SDK (except the `InitializationFailure`) are being passed to the app handling by the `onError` method.
+1. All errors occurs at the SDK (except the `InitializationFailure`) are being passed to the app handling by the `onError` method, please follow the following](link)[SearchErrorHandling].
 
 2. When `onConfigurationFetched()` is being called the configuration is ready and can be used
 
