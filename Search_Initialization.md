@@ -99,10 +99,10 @@ dependencies {
 
 __*Search engine Initialization*__
 
-___
+---
 
 ```java
-AccountParams accountParams = new AccountParams("nanorep", "English");
+AccountParams params = new AccountParams(AccountName, KnowledgeBase);
 Nanorep.initialize(accountParams)
 Nanorep.getInstance().setWidgetListener(new Nanorep.NanoRepWidgetListener() {
 
