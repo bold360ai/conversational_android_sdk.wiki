@@ -54,7 +54,8 @@ Nanorep.getInstance().setWidgetListener(new Nanorep.NanoRepWidgetListener() {
 ```
 >Notes: 
 
-1. All errors occurs at the SDK (except the `InitializationFailure`) are being passed to the app handling by the `onError` method. For farther information about the error handling at he search widget, please follow the next [link](SearchErrorHandling).
+1. All errors occurs at the SDK (except the `InitializationFailure`) are being passed to the app handling by the `onError` method.
+For farther information about the error handling at he search widget, please follow the next [link](SearchErrorHandling).
 
 2. When `onConfigurationFetched()` is being called the configuration is ready and can be used
 
