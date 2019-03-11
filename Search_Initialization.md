@@ -97,7 +97,7 @@ dependencies {
 }
 ```
 
-__*Search engine Initialization*__
+## __*Search engine Initialization*__
 
 ---
 
