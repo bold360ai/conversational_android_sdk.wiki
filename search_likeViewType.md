@@ -1,31 +1,29 @@
-# Like view
+##  Like view
 
 The like view type can be configured from the `"Feedback input"` field.
-The relevent fields can be shown at the `NRConfiguration()` class.
+The relevant fields can be shown at the `NRConfiguration()` class.
 
-Note: Currrently the SDK doesnt support icon changes.
+> Note: Currently the SDK doesn't support icon changes.
 
-__*Dislike Dialog configuration*__
+### Dislike Dialog configuration
 
-___
-The dislike dialog type can be configured from the `"Feedback submission"` field.
+The dislike dialog type can be configured from the `Feedback submission` field at the console.
 
-In order to change the design of the dialog on the `ViewsProvider` instance should be overriden.
+In order to change the design of the dialog on the `ViewsProvider` instance should be overridden.
 
-`Create a custom Dislike Dialog Fragment`:
+*`Create a custom Dislike Dialog Fragment:`*
 
-In order to create a custom DialogFragment, `NRCustomDislikeDialog()` is the basic DialogFragment abstract class that should be extanded.
-The method `setConfiguration(DislikeConfiguration dislikeConfiguration)` must be overriden.
+In order to create a custom DialogFragment, `NRCustomDislikeDialog()` is the basic DialogFragment abstract class that should be extended.
+The method `setConfiguration(DislikeConfiguration dislikeConfiguration)` must be overridden.
 and the methods:
 
 `setDislikeViewId(int layoutId)`: In order to set other layout to the fragment
-`setDislikeViewsProducer(ViewIdsFactory.IDsProducer idProducer)`: in order to match the overridden layout componenets ids to the NanorepDislikeDialog ids
-
-Bo
+`setDislikeViewsProducer(ViewIdsFactory.IDsProducer idProducer)`: in order to match the overridden layout components ids to the NanorepDislikeDialog ids
 
 The `DislikeConfiguration` class contains the basic configuration of the DislikeDialog:
-the defoalts of this object are set from the `NRConfiguration()` class.
-Example:
+the default of this object is being set from the `NRConfiguration()` class.
+
+> Example:
 
 ```java
 DislikeConfiguration configuration = new DislikeConfiguration(Nanorep.getInstance().getNRConfiguration()) {
@@ -72,9 +70,7 @@ DislikeConfiguration configuration = new DislikeConfiguration(Nanorep.getInstanc
 }
 ```
 
-__*Update channels by the user's feedback*__
-
-___
+### Update channels by the user's feedback:
 
 There is an option to update the channels field after the user send feedback using `updateDislikeChanneling()`, Example:
 
