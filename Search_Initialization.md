@@ -30,7 +30,7 @@ The `WidgetListener` interface is being used to interact between the app and the
 
 * `void onConfigurationFetched()` - When being called the configuration is ready and can be used.
 * `void onInitializationFailure()` - InitializationFailure error accrued
-* `void onEmptyDataResponse()` - An empty response has been received - failed to create session
+* `void onEmptyDataResponse()` - An empty response has been received - failed to create a session
 * `void onChannel(NRChanneling.NRChannelingType channelingType, Object extraData)` - Handle channeling - currently is being called only for Phone channel
 * `void personalInfoWithExtraData(String channelDescription, String extraData, NRExtraDataListener listener)` - A function that gives the ability of adding extra data to the channels
 * `void onSubmitSupportForm(String formData, ArrayList<String> fileUploadPaths)` - A callback of a form submission
