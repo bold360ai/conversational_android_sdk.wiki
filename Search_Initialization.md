@@ -1,63 +1,44 @@
 ## Search engine Initialization
 
-### Set the Account Params:
+*`Set the Account Params:`*
 ```java
-AccountParams params = new AccountParams(AccountName, KnowledgeBase);
+AccountParams accountParams = new AccountParams(accountName, knowledgeBase);
 
-// --- In order to set a starting context use the following:
+/*
+In order to set a starting context use the following:
 HashMap nrContext = new HashMap<String, String>();
 nrContext.put("ContextKey", "ContextValue");
 params.setContext(nrContext);
-// ---
+*/
 
-Nanorep.initialize(accountParams)
-Nanorep.getInstance().setWidgetListener(new Nanorep.NanoRepWidgetListener() {
-
-            @Override
-            public void onError(NRError error) {
-            }
-
-            @Override
-            public void onConfigurationFetched() {
-            }
-
-            @Override
-            public void onCachedImageRequest(String url, Nanorep.NRCachedImageResponder responder) {
-            }
-
-            @Override
-            public void onInitializationFailure() {
-            }
-
-            @Override
-            public void personalInfoWithExtraData(String channelDescription, String extraData, NRExtraDataListener listener) {
-            }
-
-            @Override
-            public void onSubmitSupportForm(String formData, ArrayList<String> fileUploadPaths) {
-            }
-
-            @Override
-            public void onEmptyDataResponse() {
-            }
-
-            @Override
-            public void onChannel(NRChanneling.NRChannelingType channelingType, Object extraData) {
-                Here the hosting app control what to do whan a channel have clicked.
-                For now it brings only the phone channel control:
-
-                param1:  NRChanneling.NRChannelingTypepublic = PhoneNumber
-                param2: contains the extra data (phoneNumber)
-
-            }
-        });
+// Set the account params properties
+accountParams.setLabelsMode(true);
+accountParams.setOpenLinksInternally(false);
+accountParams.setContextExclusivity(false);
 ```
->Notes: 
 
-1. All errors occurs at the SDK (except the `InitializationFailure`) are being passed to the app handling by the `onError` method.
-For farther information about the error handling at the search widget, please follow the next [link](SearchErrorHandling).
+*`Initialize the Nanorep engine:`*
+```java
+Nanorep.initialize(accountParams);
+Nanorep nanorepInstance = Nanorep.getInstance();
+nanorepInstance.setHttpRequestTimeout(15);
+nanorepInstance.setWidgetListener(new WidgetListenerInstance)
+```
 
-2. When `onConfigurationFetched()` is being called the configuration is ready and can be used
+#### WidgetListener (_NanoRepWidgetListener_)
+The `WidgetListener` interface is being used to interact between the app and the search SDK. it includes the following:
+
+* `void onConfigurationFetched()` - When being called the configuration is ready and can be used.
+* `void onInitializationFailure()` - InitializationFailure error accrued
+* `void onEmptyDataResponse()` - An empty response has been received - failed to create session
+* `void onChannel(NRChanneling.NRChannelingType channelingType, Object extraData)` - Handle channeling - currently is being called only for Phone channel
+* `void personalInfoWithExtraData(String channelDescription, String extraData, NRExtraDataListener listener)` - A function that gives the ability of adding extra data to the channels
+* `void onSubmitSupportForm(String formData, ArrayList<String> fileUploadPaths)` - A callback of a form submission
+* `void onCachedImageRequest(String url, NRCachedImageResponder responder)` - Fetch bitmap from network, cache or other resources to use at the labels menu
+
+In addition it also includes:
+`void onError(NRError error)` - All errors occurs at the SDK (except the `InitializationFailure` error) are being passed to the app handling by the `onError` method.
+For farther information about the error handling at he search widget, please follow the next [link](SearchErrorHandling).
 
 ### Sample Application
 
