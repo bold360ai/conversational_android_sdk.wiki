@@ -1,6 +1,6 @@
 # Welcome message
 ### How to configure:
-![Define "on load" article in console](images/Welcome_article_console.png)
+<img alt='Define "on load" article in console' src='images/Welcome_article_console.png' width=90%/>
 
 Once configured, article id will be accessible on  cnf response under `onloadQuestionId` property.   
 If configured, the welcome article will be displayed on chat start as the first element in the chat. Quick options and channeling if this article will be accessible until first user query.   
