@@ -31,6 +31,8 @@
 ### Nanorep Conversation
 [Initializing a Conversation](ConversationInitializing)
 
+[Welcome message](Welcome-message-android)
+
 [Error handling](ErrorHandling)
 
 [History handling](HistoryHandling)
