@@ -56,6 +56,8 @@
 
 [Initializing a Search Widget](Search_Initialization)
 
+[Translation](SearchTranslation)
+
 [Search Usage](Search-usage)
 
 [Error handling](SearchErrorHandling)
