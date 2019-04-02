@@ -18,7 +18,7 @@ The overridable keys are:
 
 *`Example:`*
 
->The next file is located at the app's res/values directory
+>The next `String.xml` resource file is located at the app's res/values directory
 
 ```xml
 <resources>
@@ -37,4 +37,4 @@ The overridable keys are:
 </resources>
 ```
 
-For farther information about traslation at Android follow the next link: [Support different languages and cultures](https://developer.android.com/training/basics/supporting-devices/languages.html)
+For farther information about translation at Android follow the next link: [Support different languages and cultures](https://developer.android.com/training/basics/supporting-devices/languages.html)
