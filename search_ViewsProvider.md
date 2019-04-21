@@ -1,7 +1,7 @@
 # Views provider
 
-The porpose of this class is to enable the SDK views to be overriden by the host app.
-In order to supply the `views provider` to the SDK, the customer needs to implement the `FragmentInteraction` Interface, ass presented at the implemintation example [below](Implemintation-Example).
+The propose of this class is to enable the SDK views to be overridden by the hosting app.
+In order to supply the `views provider` to the SDK, the customer needs to implement the `FragmentInteraction` Interface, ass presented at the implementation example [below](Implemintation-Example).
 
 ## The available custom configurations are
 
@@ -39,9 +39,9 @@ In order to supply the `views provider` to the SDK, the customer needs to implem
 
 `int getConfirmationDialogsLayout()`
 
-Note: In order to change those view and continue using the SDK's controllers, one should use the same id's as shown at the next [examples](viewsProviderExamples).
+Note: In order to change those view and continue using the nanorep controllers, one should use the same id's as shown at the next [examples](viewsProviderExamples).
 
-## Controllers override options
+### **Controllers override options**
 
 `NRCustomDislikeDialog getDislikeDialog(DislikeConfiguration configuration)`
 
@@ -66,7 +66,7 @@ Follow the next [example](viewsProviderControllerExample) as a reference.
 
 `boolean showFeedbackConfirmationDialogs()` - If returns false feedback confirmation dialogs won't be shown
 
-## Data Classes
+### **Data Classes**
 
 `ConfirmationDialogText getConfirmationDialogText (String kbLanguageCode)`- Set the confirmation dialogs texts
 
@@ -75,7 +75,7 @@ Follow the next [example](viewsProviderControllerExample) as a reference.
 `IDsProducer getDislikeIdsProducer()` - Its porpose is to coordinate between the controller and the user's custom view.
 Note: It is used only on the dislike dialog controller for now.
 
-Example:
+## **Implemintation Example**
 
 At the hosting app's Activity:
 
@@ -144,6 +144,8 @@ SearchViewsProvider myViewsProvider = new SearchViewsProvider() {
     public SearchViewsProvider getSavedViewsProvider() {
         return myViewsProvider;
     }
+
 ...
+
 }
 ```
