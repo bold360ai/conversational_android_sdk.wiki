@@ -1,9 +1,9 @@
 # Views provider
 
-The porpose of this class is to enable the SDK views to be overriden by the hosting app.
-In order to supply the `views provider` to the SDK, the should implement the `FragmentInteraction` Interface.
+The porpose of this class is to enable the SDK views to be overriden by the host app.
+In order to supply the `views provider` to the SDK, the customer needs to implement the `FragmentInteraction` Interface, ass presented at the implemintation example [below](Implemintation-Example).
 
-## The avaliable custom configurations are
+## The available custom configurations are
 
 ## Views override options
 
@@ -39,7 +39,7 @@ In order to supply the `views provider` to the SDK, the should implement the `Fr
 
 `int getConfirmationDialogsLayout()`
 
-Note: In order to change those view and continue using the nanorep controllers, one should use the same id's as shown at the next [examples](viewsProviderExamples).
+Note: In order to change those view and continue using the SDK's controllers, one should use the same id's as shown at the next [examples](viewsProviderExamples).
 
 ## Controllers override options
 
