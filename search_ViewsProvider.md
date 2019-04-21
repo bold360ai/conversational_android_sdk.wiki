@@ -39,7 +39,7 @@ In order to supply the `views provider` to the SDK, the customer needs to implem
 
 `int getConfirmationDialogsLayout()`
 
-Note: In order to change those view and continue using the nanorep controllers, one should use the same id's as shown at the next [examples](viewsProviderExamples).
+Note: In order to change those views and continue using the SDK's controllers, one should use the same id's as shown at the next [examples](viewsProviderExamples).
 
 ### **Controllers override options**
 
