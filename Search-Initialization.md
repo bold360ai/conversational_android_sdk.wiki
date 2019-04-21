@@ -145,20 +145,30 @@ When `onConfigurationFetched()` is being called the configuration is ready and c
 ```java
  getSupportFragmentManager()
                 .beginTransaction()
-                .replace(R.id.content_main, NRMainFragment.newInstance(new SearchInjector() {
-                    @Override
-                    public SearchViewsProvider getUiProvider() {
-                        return myViewsProvider;
-                    }
-                }))
-                .commitAllowingStateLoss();
+                .replace(R.id.content_main, NRMainFragment.newInstance(), NRMainFragment.TAG)
+                .addToBackStack(null)
+                .commit();
 ```
 
-`SearchInjector():` Is a class that being used to pass configurations from the hosting app to the Nanorep SDK.
-If the hosting app don't send any new configuration it should use `new DefaultsInjector()`.
+__*Deep Linking*__
+___
+Using the next snipped, the user can open an article directly.
 
-`getNRConfiguration()`: Contains all the data about the account like FAQs and dynamic text for dislike ...
-`getNRConfiguration().getGroups()`: An array of [NRFAQGroupItem](NRFAQGroupItem) which contains all FAQs.
+```java
+
+Map<String, String> map = new HashMap<>();
+        map.put("example", "122222");
+
+        Fragment deepLinkFragment = DeepLinkFragment.newInstance(articleId, accountParams);
+
+        deepLinkFragment.setArticleExtraData(map);
+
+        getSupportFragmentManager()
+              .beginTransaction()
+              .replace(R.id.content_main, deepLinkFragment)
+              .addToBackStack(null)
+              .commit();
+```
 
 __*Auto Complete*__
 ___
@@ -213,34 +223,4 @@ Nanorep.getInstance().fetchFAQAnswer(“articleId”, null, new Nanorep.OnFAQAns
 });
 
 NRFAQAnswer an extension of [NRQueryResult](NRQueryResult) which contains all the data of the article
-```
-
-__*Deep Linking*__
-___
-Using the next snipped, the user can open an article directly.
-
-```java
-
-Map<String, String> map = new HashMap<>();
-        map.put("example", "122222");
-
-        DeepLinkFragment deepLinkFragment = DeepLinkFragment.newInstance(articleId, accountParams, new DeepLinkFragment.deepLinkingServicesProvider() {
-            @Override
-            public Nanorep.NanoRepWidgetListener getWidgetListener() {
-                return myWidgetListener;
-            }
-
-            @Override
-            public SearchViewsProvider getSearchViewsProvider() {
-                return myViewsProvider;
-            }
-
-        });
-
-        deepLinkFragment.setArticleExtraData(map);
-
-        getSupportFragmentManager()
-                .beginTransaction()
-                .replace(R.id.content_main, deepLinkFragment)
-                .commitAllowingStateLoss();
 ```

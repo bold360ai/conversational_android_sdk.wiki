@@ -1,62 +1,7 @@
 # Views provider
 
 The porpose of this class is to enable the SDK views to be overriden by the host app.
-
-Example:
-
-```java
-myViewsProvider = new SearchViewsProvider() {
-            @Override
-            public NRCustomDislikeDialog getDislikeDialog(DislikeConfiguration configuration) {
-                return myDislikeDialog.newInstance(configuration, new ViewIdsFactory(getNegativeFeedbackDialogLayout(), getDislikeIdsProducer()));
-            }
-
-            @Override
-            public int getNegativeFeedbackDialogLayout() {
-                return R.layout.my_dislike_dialog;
-            }
-
-            @Override
-            public ViewIdsFactory.IDsProducer getDislikeIdsProducer() {
-                return new ViewIdsFactory.IDsProducer() {
-                    @Override
-                    public int getTitleId() {
-                        return R.id.myDislikeTitle;
-                    }
-
-                    @Override
-                    public int getFeedbackEditTextId() {
-                        return R.id.myFeedbackEditText;
-                    }
-
-                    @Override
-                    public int getRadioId() {
-                        return R.id.myFeedback_radiogroup;
-                    }
-
-                    @Override
-                    public int getCancelButtonId() {
-                        return R.id.myCancelButton;
-                    }
-
-                    @Override
-                    public int getSubmitButtonId() {
-                        return R.id.myOkButton;
-                    }
-
-                    @Override
-                    public int getFirstRadioButtonId() {
-                        return R.id.myFeedback_radiobutton_first;
-                    }
-
-                    @Override
-                    public int getSecondRadioButtonId() {
-                        return R.id.myFeedback_radiobutton_second;
-                    }
-                };
-            }
-        };
-```
+In order to supply the `views provider` to the SDK, the should implement the `FragmentInteraction` Interface.
 
 ## The avaliable custom configurations are
 
@@ -129,3 +74,76 @@ Follow the next [example](viewsProviderControllerExample) as a reference.
 
 `IDsProducer getDislikeIdsProducer()` - Its porpose is to coordinate between the controller and the user's custom view.
 Note: It is used only on the dislike dialog controller for now.
+
+Example:
+
+At the hosting app's Activity:
+
+```java
+
+public class MainActivity extends AppCompatActivity implements FragmentInteraction {
+
+...
+
+SearchViewsProvider myViewsProvider = new SearchViewsProvider() {
+            @Override
+            public NRCustomDislikeDialog getDislikeDialog(DislikeConfiguration configuration) {
+                return myDislikeDialog.newInstance(configuration, new ViewIdsFactory(getNegativeFeedbackDialogLayout(), getDislikeIdsProducer()));
+            }
+
+            @Override
+            public int getNegativeFeedbackDialogLayout() {
+                return R.layout.my_dislike_dialog;
+            }
+
+            @Override
+            public ViewIdsFactory.IDsProducer getDislikeIdsProducer() {
+                return new ViewIdsFactory.IDsProducer() {
+                    @Override
+                    public int getTitleId() {
+                        return R.id.myDislikeTitle;
+                    }
+
+                    @Override
+                    public int getFeedbackEditTextId() {
+                        return R.id.myFeedbackEditText;
+                    }
+
+                    @Override
+                    public int getRadioId() {
+                        return R.id.myFeedback_radiogroup;
+                    }
+
+                    @Override
+                    public int getCancelButtonId() {
+                        return R.id.myCancelButton;
+                    }
+
+                    @Override
+                    public int getSubmitButtonId() {
+                        return R.id.myOkButton;
+                    }
+
+                    @Override
+                    public int getFirstRadioButtonId() {
+                        return R.id.myFeedback_radiobutton_first;
+                    }
+
+                    @Override
+                    public int getSecondRadioButtonId() {
+                        return R.id.myFeedback_radiobutton_second;
+                    }
+                };
+            }
+        };
+
+...
+
+ // From the FragmentInteraction interface
+ @Override
+    public SearchViewsProvider getSavedViewsProvider() {
+        return myViewsProvider;
+    }
+...
+}
+```
