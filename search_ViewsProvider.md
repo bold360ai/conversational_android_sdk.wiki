@@ -1,6 +1,6 @@
 # Views provider
 
-The porpose of this class is to enable the SDK views to be overriden by the host app.
+The porpose of this class is to enable the SDK views to be overriden by the hosting app.
 In order to supply the `views provider` to the SDK, the should implement the `FragmentInteraction` Interface.
 
 ## The avaliable custom configurations are
