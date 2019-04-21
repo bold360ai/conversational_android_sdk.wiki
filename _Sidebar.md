@@ -64,7 +64,7 @@
 
 [Forms](search_forms)
 
-[Like view customization](viewsProviderControllerExample)
+[Like view configuration example](Search-Like-view-configuration-example)
 
 [Customize Views](search_ViewsProvider)
 
