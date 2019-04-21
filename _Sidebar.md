@@ -69,5 +69,3 @@
 [Customize Views](search_ViewsProvider)
 
 [NRChanneling](NRChanneling)
-
-[NRSearchResponse](NRSearchResponse)
