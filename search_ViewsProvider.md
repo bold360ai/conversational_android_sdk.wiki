@@ -72,10 +72,10 @@ Follow the next [example](viewsProviderControllerExample) as a reference.
 
 ### Id's producer
 
-`IDsProducer getDislikeIdsProducer()` - Its porpose is to coordinate between the controller and the user's custom view.
-Note: It is used only on the dislike dialog controller for now.
+`IDsProducer getDislikeIdsProducer()` - Its propose is to coordinate between the controller and the user's custom view.
+>Note: It is used only on the dislike dialog controller for now.
 
-## **Implemintation Example**
+## **Implementation Example**
 
 At the hosting app's Activity:
 
