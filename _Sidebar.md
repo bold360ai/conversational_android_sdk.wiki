@@ -54,6 +54,8 @@
 ### Nanorep Search
 [Search Setup](Search_Setup)
 
+[Search Initialization](Search_Initialization)
+
 [Start a Search Widget](Start-the-Search-UI)
 
 [Search Usage](Search-usage)
