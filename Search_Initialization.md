@@ -25,7 +25,7 @@ nanorepInstance.setHttpRequestTimeout(15);
 nanorepInstance.setWidgetListener(new WidgetListenerInstance)
 ```
 
-#### WidgetListener (_NanoRepWidgetListener_)
+### WidgetListener (_NanoRepWidgetListener_)
 The `WidgetListener` interface is being used to interact between the app and the search SDK. it includes the following:
 
 * `void onConfigurationFetched()` - When being called the configuration is ready and can be used.
