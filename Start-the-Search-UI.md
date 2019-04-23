@@ -1,4 +1,4 @@
-When `onConfigurationFetched()` at the `widget listener` is being called the configuration is ready and can be used:
+When `onConfigurationFetched()` at the [Widget Listener](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Initialization#widgetlistener-nanorepwidgetlistener) is being called the configuration is ready and can be used:
 
 __*Main SDK*__
 
