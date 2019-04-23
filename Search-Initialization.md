@@ -14,6 +14,7 @@ When `onConfigurationFetched()` is being called the configuration is ready and c
 ```
 
 __*Deep Linking*__
+
 Using the next snipped, the user can open an article directly.
 
 ```java
