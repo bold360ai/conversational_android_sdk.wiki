@@ -26,6 +26,5 @@ Map<String, String> map = new HashMap<>();
         getSupportFragmentManager()
               .beginTransaction()
               .replace(R.id.content_main, deepLinkFragment)
-              .addToBackStack(null)
               .commit();
 ```
