@@ -1,4 +1,4 @@
-## Search engine Initialization
+# Search engine Initialization
 
 *`Set the Account Params:`*
 ```java
