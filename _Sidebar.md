@@ -56,11 +56,11 @@
 
 [Initializing a Search Widget](Search-Initialization)
 
-[Translation](SearchTranslation)
-
 [Search Usage](Search-usage)
 
 [Error handling](SearchErrorHandling)
+
+[Translation](SearchTranslation)
 
 [Forms](search_forms)
 
