@@ -1,5 +1,8 @@
 # Start the Nanorep UI:
 ___
+
+__*Main SDK*__
+
 When `onConfigurationFetched()` is being called the configuration is ready and can be used:
 
 ```java
@@ -11,7 +14,6 @@ When `onConfigurationFetched()` is being called the configuration is ready and c
 ```
 
 __*Deep Linking*__
-___
 Using the next snipped, the user can open an article directly.
 
 ```java
