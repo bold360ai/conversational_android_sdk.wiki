@@ -138,7 +138,7 @@ Nanorep.getInstance().setWidgetListener(new Nanorep.NanoRepWidgetListener() {
         });
 ```
 
-####Start the Nanorep UI:
+#### Start the Nanorep UI:
 ___
 When `onConfigurationFetched()` is being called the configuration is ready and can be used:
 
