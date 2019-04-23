@@ -1,5 +1,3 @@
-## Start the Search UI:
-
 __*Main SDK*__
 
 When `onConfigurationFetched()` is being called the configuration is ready and can be used:
