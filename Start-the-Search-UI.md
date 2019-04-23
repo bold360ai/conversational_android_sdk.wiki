@@ -1,6 +1,6 @@
-__*Main SDK*__
+When `onConfigurationFetched()` at the `widget listener` is being called the configuration is ready and can be used:
 
-When `onConfigurationFetched()` is being called the configuration is ready and can be used:
+__*Main SDK*__
 
 ```java
  getSupportFragmentManager()
