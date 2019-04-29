@@ -15,6 +15,8 @@ NRMainFragment.newInstance(new SearchInjector() {
 NRMainFragment.newInstance()
 ```
 
+> The `SearchInjector` class has been deprecated
+
 2. DeepLink contractors
 ```java
 DeepLinkFragment.newInstance(articleId, nanorepInstance, new DeepLinkFragment.ServicesProvider(){
@@ -39,6 +41,8 @@ deepLinkFragment = DeepLinkFragment.newInstance(articleId, accountParams, myView
 ```java
 Fragment deepLinkFragment = DeepLinkFragment.newInstance(articleId,accountParams);
 ```
+
+> The `ServicesProvider` class has been deprecated
 
 # Interface Implementation by the app
 
