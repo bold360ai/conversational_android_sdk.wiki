@@ -148,25 +148,28 @@ public void onChatHandoverInput(@NonNull StatementRequest statementRequest) {
 
 ### _File Upload_
 
-While in handover chat state, we enable support for file upload. When the session starts the file upload icon appears next to the snd button. Currently we support only passage of the file upload event. the actual upload should be implemented by the app.
-The event is passed to `ChatEventListener.onFileUploadClicked` implementation.
+While in handover chat state, we enable support for file upload. When a handover session starts, the file upload icon will appear in the user input field area as layedout in the user input layout.   
+When the upload view is clicked an event will be passed to the app via `ChatEventListener.onFileUploadClicked` for further handling. Conversational SDK does not provide an upload mechanism.
 
 #### Upload view customization
 
-The upload icon is configurable and can be changed, by overriding the following method on `ConversationViewsProvider`:
+User can override and change the file upload relevant data by overriding `ConversationViewsProvider::getFileUploadData` method. User can configure the actual View id of the upload view (in case the default layout was overrided) and the drawable that should be used for the upload indication.
 
 ```java
 @Override
-public Drawable getFileUploadImage(Context context) {
-    return someDrawable;
+public FileUploadData getFileUploadData(Context context) {
+    return new FileUploadData(R.id.my_upload_view, 
+                context.getResources().getDrawable(R.drawable.upload_icon));
+    // return null; for disabling upload indication display
 }
 ```
 
-> Note: In order to disable the upload feature, provide `null` as icon drawable.
+> Note. To disable file upload indication, override `getFileUploadData` method and return `null`.   
+> If upload view is not provided in the user input layout, or a view with the specified id is not found, the upload indication will not be available. 
 
 ### _Agent Typing indication_
 
-In order to notify the SDK of agent typing and display the typing UI, use `updateTypingState` method with `NanoAccess` reference.
+In order to update the display of typing indication when agent types/stops typing, use `updateTypingState` method with `NanoAccess` reference.
 
 ```java
 //to indicate agent is currently typing
@@ -179,23 +182,27 @@ nanoAccess.updateTypingState(false);
 
 #### Agent typing view customization
 
-Agent typing view can be customised by the app, by providing a `AgentTypingSettingsProvider` object in `ConversationViewsProvider`.  
-The following can be changed: margins, gravity, typing drawable, typing text.
-* Typing indication can appear with both text and image or one of the above.   
-Typing drawable - provided as drawable resource id. We support both vector drawable and regular drawable. If provided value is `null`, no image will be displayed.
+Agent typing view display can be changed and customised by overriding method `ConversationViewsProvider::getAgentTypingSettingsProvider`. Typing indication can appear as text, image or both.  
+
+The following properties are configurable:   
+- **margins**, for positioning of the indication view. 
+- **gravity**, aligning the view in the chat container.
+- **drawable**, the image that will be displayed in the typing view. can be an id of animated vector drawable or a regular drawable. If not provided, image will not be displayed.
+- **text**, the text that will be displayed in the typing view.   
 
 ```java
-// applying settings for the agent typing view.
+// changing default display of agent typing view.
 @Override
 public AgentTypingSettingsProvider getAgentTypingSettingsProvider() {
-    AgentTypingSettingsProvider agentTypingSettingsProvider = new AgentTypingSettingsProvider();
-    agentTypingSettingsProvider.setCompoundDrawable(R.drawable.ic_more_horiz_black_24dp);
-    agentTypingSettingsProvider.setMargins(0,0,0, 50); // dp values
+    AgentTypingSettingsProvider agentTypingSettingsProvider = 
+                                new AgentTypingSettingsProvider();
+    agentTypingSettingsProvider.setCompoundDrawable(R.drawable.typing_drawable);
+    agentTypingSettingsProvider.setMargins(0, 12, 0, 56); // left, top, right, bottom - dp values
     agentTypingSettingsProvider.setCompoundText("please wait");
     return agentTypingSettingsProvider;
+    // return null; to disable display of agent typing indication
 }
 ```
+___
 
-## Basic Sample
-
-> **_Follow instruction in the following link: [ConversationDemo](https://github.com/bold360ai/Bold360ai-Android-SDK-Samples/tree/master/ConversationDemo) sample_**
+##### **_Check out sample in the following link: [ConversationDemo](https://github.com/bold360ai/Bold360ai-Android-SDK-Samples/tree/master/ConversationDemo)_**
