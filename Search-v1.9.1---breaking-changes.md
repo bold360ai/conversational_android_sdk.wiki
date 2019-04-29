@@ -46,7 +46,7 @@ Fragment deepLinkFragment = DeepLinkFragment.newInstance(articleId,accountParams
 
 # Interface Implementation by the app
 
-**The app needs to implement the `FragmentInteraction` interface, and supply the views provider to the SDK by the `getSavedViewsProvider()` method**
+**The app's Activity needs to implement the `FragmentInteraction` interface, and supply the views provider to the SDK by the `getSavedViewsProvider()` method**
 
 ```java
 public interface FragmentInteraction {
