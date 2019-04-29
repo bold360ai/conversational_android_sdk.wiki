@@ -1,6 +1,6 @@
 Changes on V1.9.1:
-# Contractors
-1. NRMainFragment contractor
+# Constructor
+1. NRMainFragment constructor
 
 ```java
 NRMainFragment.newInstance(new SearchInjector() {
@@ -10,14 +10,14 @@ NRMainFragment.newInstance(new SearchInjector() {
                     }
                 }))
 ```
-**Has been replaced with the following contractor:**
+**Has been replaced with the following constructor:**
 ```java
 NRMainFragment.newInstance()
 ```
 
 > The `SearchInjector` class has been deprecated
 
-2. DeepLink contractors
+2. DeepLink constructors
 ```java
 DeepLinkFragment.newInstance(articleId, nanorepInstance, new DeepLinkFragment.ServicesProvider(){
 
@@ -36,7 +36,7 @@ DeepLinkFragment.newInstance(articleId, nanorepInstance, new DeepLinkFragment.Se
 deepLinkFragment = DeepLinkFragment.newInstance(articleId, accountParams, myViewsProvider);
 ```
 
-**Have been replaced with the single following contractor:**
+**Have been replaced with the single following constructor:**
 
 ```java
 Fragment deepLinkFragment = DeepLinkFragment.newInstance(articleId,accountParams);
