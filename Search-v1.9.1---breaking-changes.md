@@ -1,20 +1,22 @@
 Changes on V1.9.1:
-Constractors
-1. NRMainFragment constractor
-Old constractor
+# Contractors
+1. NRMainFragment contractor
 
+```java
 NRMainFragment.newInstance(new SearchInjector() {
                     @Override
                     public SearchViewsProvider getUiProvider() {
                         return myViewsProvider;
                     }
                 }))
-Has been replaced with the folowwing constractor:
-
+```
+**Has been replaced with the following contractor:**
+```java
 NRMainFragment.newInstance()
-2. DeepLink constractors:
-Old constractors
+```
 
+2. DeepLink contractors
+```java
 DeepLinkFragment.newInstance(articleId, nanorepInstance, new DeepLinkFragment.ServicesProvider(){
 
             @Override
@@ -30,14 +32,20 @@ DeepLinkFragment.newInstance(articleId, nanorepInstance, new DeepLinkFragment.Se
 
 
 deepLinkFragment = DeepLinkFragment.newInstance(articleId, accountParams, myViewsProvider);
+```
 
+**Have been replaced with the single following contractor:**
 
-Have been replaced with the single folowwing constractor:
-
+```java
 Fragment deepLinkFragment = DeepLinkFragment.newInstance(articleId,accountParams);
-Interface Implementation by the app
-The app needs to implement the FragmentInteration interface, and supply the views provider to the SDK by the getSavedViewsProvider() method
+```
 
+# Interface Implementation by the app
+
+**The app needs to implement the `FragmentInteraction` interface, and supply the views provider to the SDK by the `getSavedViewsProvider()` method**
+
+```java
 public interface FragmentInteraction {
     SearchViewsProvider getSavedViewsProvider();
 }
+```
