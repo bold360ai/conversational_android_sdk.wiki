@@ -203,6 +203,22 @@ public AgentTypingSettingsProvider getAgentTypingSettingsProvider() {
     // return null; to disable display of agent typing indication
 }
 ```
+> Notice: in order to prevent the "typing indication" over the chat's ongoing added elements, add margingTop to the input field in your user input layout.
+```xml
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/user_input_custom_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="20dp"
+    android:paddingLeft="4dp"
+    android:paddingStart="4dp"
+    android:paddingRight="4dp"
+    android:paddingEnd="4dp">
+...
+</FrameLayout>
+```
 ___
 
 ##### **_Check out sample in the following link: [ConversationDemo](https://github.com/bold360ai/Bold360ai-Android-SDK-Samples/tree/master/ConversationDemo)_**
