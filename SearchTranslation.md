@@ -15,6 +15,9 @@ The overridable keys are:
 - "pleaseSelect"
 - "chooseFile"
 - "contextDialogTitle"
+- "confirmationDialogButton"
+- "feedbackConfirmationDialogBody"
+- "confirmationDialogTitle"
 
 *`Example:`*
 
@@ -34,6 +37,9 @@ The overridable keys are:
     <string name="pleaseSelect">Choose the issue</string>
     <string name="chooseFile">Select a file</string>
     <string name="contextDialogTitle">Multiple answers are available. Choose context:</string>
+    <string name="confirmationDialogButton">Ok</string>
+    <string name="feedbackConfirmationDialogBody">Thank you for your feedback.</string>
+    <string name="confirmationDialogTitle">Successfully Sent</string>
 </resources>
 ```
 
