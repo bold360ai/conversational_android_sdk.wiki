@@ -80,7 +80,7 @@ android {
         minSdkVersion 16
         targetSdkVersion 28
         versionCode 1
-        versionName "1.9.1"
+        versionName "1.9.2"
     }
     buildTypes {
         release {
@@ -95,8 +95,9 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    api project(':ui')
-    compile 'com.nanorep.search:ui:1.9.1'
+    implementation 'com.nanorep.search:ui:2.0.0'
+    implementation 'com.nanorep.search:engine:2.0.0'
+    implementation 'com.google.code.gson:gson:2.8.5'
     implementation "com.android.support:design:$androidSupportVer"
 }
 ```
