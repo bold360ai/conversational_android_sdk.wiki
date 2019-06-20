@@ -98,6 +98,7 @@ dependencies {
     implementation 'com.nanorep.search:ui:2.0.0'
     implementation 'com.nanorep.search:engine:2.0.0'
     implementation 'com.google.code.gson:gson:2.8.5'
+    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     implementation "com.android.support:design:$androidSupportVer"
 }
 ```
