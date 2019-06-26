@@ -80,7 +80,7 @@ android {
         minSdkVersion 16
         targetSdkVersion 28
         versionCode 1
-        versionName "1.9.2"
+        versionName "2.0.0"
     }
     buildTypes {
         release {
