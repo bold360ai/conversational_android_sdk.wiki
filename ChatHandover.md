@@ -186,6 +186,7 @@ Agent typing view display can be changed and customised by overriding method `Co
 
 The following properties are configurable:   
 - **margins**, for positioning of the indication view. 
+- **CompoundDrawableLocation**, for positioning the drawable.
 - **gravity**, aligning the view in the chat container.
 - **drawable**, the image that will be displayed in the typing view. can be an id of animated vector drawable or a regular drawable. If not provided, image will not be displayed.
 - **text**, the text that will be displayed in the typing view.   
