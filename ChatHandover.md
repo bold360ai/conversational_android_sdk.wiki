@@ -186,7 +186,7 @@ Agent typing view display can be changed and customised by overriding method `Co
 
 The following properties are configurable:   
 - **margins**, for positioning of the indication view. 
-- **CompoundDrawableLocation**, for positioning the drawable use the "CompoundDrawableLocation" constants. 
+- **DrawableLocation**, for positioning the drawable use the "DrawableLocation" constants. 
 - **gravity**, aligning the view in the chat container.
 - **drawable**, the image that will be displayed in the typing view. can be an id of animated vector drawable or a regular drawable. If not provided, image will not be displayed.
 - **text**, the text that will be displayed in the typing view.   
@@ -200,7 +200,7 @@ public AgentTypingSettingsProvider getAgentTypingSettingsProvider() {
     agentTypingSettingsProvider.setCompoundDrawable(R.drawable.typing_drawable);
     agentTypingSettingsProvider.setMargins(0, 12, 0, 56); // left, top, right, bottom - dp values
     agentTypingSettingsProvider.setCompoundText("please wait");
-    agentTypingSettingsProvider.CompoundDrawableLocation(RIGHT);
+    agentTypingSettingsProvider.drawableLocation(RIGHT);
     return agentTypingSettingsProvider;
     // return null; to disable display of agent typing indication
 }
