@@ -32,8 +32,9 @@ __*Start the Main Fragment with Faq's mode*__
                 .addToBackStack(null)
                 .commit();
 
-
-**With a custom SearchViewsProvider injection:**
+```
+With a custom SearchViewsProvider injection:
+```java
  getSupportFragmentManager()
                 .beginTransaction()
                 .replace(R.id.content_main_activity, ResultsFragment.newInstance(new SearchInjector() {
