@@ -9,7 +9,8 @@ __*Start the Main Fragment with Labels mode*__
                 .addToBackStack(null)
                 .commit();
 
-*With a custom SearchViewsProvider injection:*
+**With a custom SearchViewsProvider injection:**
+
  getSupportFragmentManager()
                 .beginTransaction()
                 .replace(R.id.content_main_activity, NRMainFragment.newInstance(new SearchInjector() {
