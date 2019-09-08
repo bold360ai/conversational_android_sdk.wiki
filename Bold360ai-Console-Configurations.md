@@ -37,8 +37,8 @@ At the Account's Bold360ai console:
 5. Click on "Advanced"
 6. Scroll Down to "Onload page script"
 7. Insert a script by the next structure:
-`[{
-"title": "First Label Name",
+
+`[{"title": "First Label Name",
 "id": "",
 "context": "ContextKey:FirstContextValue",
 "icon": "https://.../labelIcon.png"
@@ -51,9 +51,10 @@ At the Account's Bold360ai console:
 ...
 ...
 ]`
+
 8. Click on Save Changes
 
-# Configure FAQ's for an article
+# Configure FAQ's
 
 1. At the Account's Bold360ai console:
 2. Go to "TouchPoints"
