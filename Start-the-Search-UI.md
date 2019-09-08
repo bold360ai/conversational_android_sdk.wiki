@@ -1,6 +1,18 @@
+The search SDK has its own ui that can be used by the customer.
+There are 3 available options:
+
+1. _Main fragment_ - Relevant for labels/categories supported accounts. In order to configure it at the Bold360ai console please follow the next [link]()
+
+2. _FAQ's fragment ("results fragment")_ - Present faq's.  In order to configure it at the Bold360ai console please follow the next [link]()
+
+3. _DeepLink fragment_ - Present a specific article by its ID.
+
+The ui needs to be lunched only after the SDK has been initialized.
+In order to know more about the SDK initializtion please follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Initialization).
+
 When `onConfigurationFetched()` at the [Widget Listener](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Initialization#widgetlistener-nanorepwidgetlistener) is being called the configuration is ready and can be used:
 
-__*Start the Main Fragment with Labels mode*__
+__*Start at labels/categories mode*__
 
 ```java
  getSupportFragmentManager()
@@ -23,12 +35,12 @@ With a custom SearchViewsProvider injection:
                 .commit();
 ```
 
-__*Start the Main Fragment with Faq's mode*__
+__*Start at Faq's mode*__
 
 ```java
  getSupportFragmentManager()
                 .beginTransaction()
-                .replace(R.id.content_main, NRMainFragment.newInstance(), NRMainFragment.TAG)
+                .replace(R.id.content_main, ResultsFragment.newInstance(), NRMainFragment.TAG)
                 .addToBackStack(null)
                 .commit();
 
@@ -49,7 +61,7 @@ With a custom SearchViewsProvider injection:
 
 
 
-__*Deep Linking*__
+__*Open a Deep Link article*__
 
 Using the next snipped, the user can open an article directly.
 
