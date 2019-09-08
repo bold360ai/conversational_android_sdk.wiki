@@ -12,7 +12,7 @@ In order to know more about the SDK initializtion please follow the next [link](
 
 When `onConfigurationFetched()` at the [Widget Listener](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Initialization#widgetlistener-nanorepwidgetlistener) is being called the configuration is ready and can be used:
 
-__*Start at labels/categories mode*__
+__*Start with labels/categories mode*__
 
 ```java
  getSupportFragmentManager()
@@ -35,7 +35,7 @@ With a custom SearchViewsProvider injection:
                 .commit();
 ```
 
-__*Start at Faq's mode*__
+__*Start with Faq's mode*__
 
 ```java
  getSupportFragmentManager()
