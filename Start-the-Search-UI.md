@@ -1,7 +1,7 @@
 The search SDK has its own ui that can be used by the customer.
 There are 3 available options:
 
-1. _Main fragment_ - Relevant for labels/categories supported accounts. In order to configure it at the Bold360ai console please follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/_new#step-by-step-guide---configure-labelscategories-for-an-account)
+1. _Main fragment_ - Relevant for labels/categories supported accounts. In order to configure it at the Bold360ai console please follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-labelscategories-for-an-account)
 
 2. _FAQ's fragment ("results fragment")_ - Present faq's.  In order to configure it at the Bold360ai console please follow the next [link]()
 
