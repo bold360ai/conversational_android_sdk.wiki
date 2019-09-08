@@ -56,7 +56,7 @@
 
 [Search Initialization](Search_Initialization)
 
-[Start a Search Widget](Start-the-Search-UI)
+[Start a Search UI](Start-the-Search-UI)
 
 [Search Usage](Search-usage)
 
