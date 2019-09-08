@@ -1,7 +1,7 @@
-# Configure labels/categories for an account
+## Configure labels/categories for an account
 At the Account's Bold360ai console:
 
-## Labels Configuration
+### Labels Configuration
 
 1. Go to "TouchPoints"
 2. Select "Widgets"
@@ -28,7 +28,7 @@ At the Account's Bold360ai console:
 
 8. Click on Save Changes
 
-## Context Categories Configuration
+### Context Categories Configuration
 
 1. Go to "TouchPoints"
 2. Select "Widgets"
@@ -54,7 +54,7 @@ At the Account's Bold360ai console:
 
 8. Click on Save Changes
 
-# Configure FAQ's
+## Configure FAQ's
 
 1. At the Account's Bold360ai console:
 2. Go to "TouchPoints"
