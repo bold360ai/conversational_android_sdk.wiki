@@ -29,9 +29,9 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.3.2'
+        classpath 'com.android.tools.build:gradle:3.5.0'
         classpath 'com.jfrog.bintray.gradle:gradle-bintray-plugin:1.6'
-        classpath 'com.github.dcendents:android-maven-gradle-plugin:1.5'
+        classpath 'com.github.dcendents:android-maven-gradle-plugin:2.1'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
@@ -67,20 +67,15 @@ task clean(type: Delete) {
 ```javascript
 apply plugin: 'com.android.application'
 
-repositories {
-
-}
-
 android {
     compileSdkVersion 28
     buildToolsVersion '28.0.3'
 
     defaultConfig {
-        applicationId "nanorep.nanoandroidwidgetdemoapp"
-        minSdkVersion 16
+        applicationId "app id"
+        minSdkVersion 19
         targetSdkVersion 28
         versionCode 1
-        versionName "2.0.0"
     }
     buildTypes {
         release {
@@ -95,10 +90,11 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation 'com.nanorep.search:ui:2.0.1'
-    implementation 'com.nanorep.search:engine:2.0.1'
+    implementation 'com.nanorep.search:ui:2.0.4'
+    implementation 'com.nanorep.search:engine:2.0.4'
     implementation 'com.google.code.gson:gson:2.8.5'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation "com.android.support:design:$androidSupportVer"
     implementation "com.android.support:design:$androidSupportVer"
 }
 ```
