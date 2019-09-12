@@ -64,7 +64,7 @@
 
 [Translation](SearchTranslation)
 
-[Forms](search_forms)
+[Forms](https://github.com/bold360ai/conversational_android_sdk/wiki/Forms-Submission)
 
 [Like view configuration example](Search-Like-view-configuration-example)
 
