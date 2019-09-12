@@ -48,8 +48,8 @@ Nanorep.getInstance().fetchFAQAnswer(“articleId”, null, new Nanorep.OnFAQAns
 ```
 `NRFAQAnswer` is an extension of `[NRQueryResult](NRQueryResult)` which contains all the data of the article
 
-#### Kill the current session:
+#### Clears the current session:
 
 ```java
-Nanorep.getInstance().reset()
+Nanorep.getInstance().clearSession()
 ```
