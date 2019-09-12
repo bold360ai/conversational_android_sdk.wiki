@@ -39,7 +39,3 @@ The `WidgetListener` interface is being used to interact between the app and the
 In addition it also includes:
 `void onError(NRError error)` - All errors occurs at the SDK (except the `InitializationFailure` error) are being passed to the app handling by the `onError` method.
 For farther information about the error handling at he search widget, please follow the next [link](SearchErrorHandling).
-
-### Sample Application
-
-For a search demo app [Click Here](https://github.com/bold360ai/Bold360ai-Android-SDK-Samples/tree/master/SearchDemo)
