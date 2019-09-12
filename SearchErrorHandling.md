@@ -37,5 +37,7 @@ public @interface NRErrorCodes {
     int CHANNEL = 6;
     int ARTICLE = 7;
     int FORM = 8;
+    int noSuggestions = 1002;
+    int noSuggestionsInCache = 1003;
 }
 ```
