@@ -1,5 +1,7 @@
 # The Search SDK engine's Initialization
 
+_The Search SDK engine uses the Single Tone pattern, hence it uses the same instance for the entire SDK session._
+
 *`Set the Account Params:`*
 ```java
 AccountParams accountParams = new AccountParams(accountName, knowledgeBase);
@@ -17,7 +19,7 @@ accountParams.setOpenLinksInternally(true/false);
 accountParams.setContextExclusivity(true/false);
 ```
 
-*`Initialize the Nanorep engine:`*
+*`Initialize the Search SDK's engine:`*
 ```java
 Nanorep.initialize(accountParams);
 Nanorep nanorepInstance = Nanorep.getInstance();
