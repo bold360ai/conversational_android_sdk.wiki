@@ -25,7 +25,7 @@ nanorepInstance.setHttpRequestTimeout(15);
 nanorepInstance.setWidgetListener(new WidgetListenerInstance)
 ```
 
-#### Note: It is the hosing app's responsibility to [clear](https://github.com/bold360ai/conversational_android_sdk/wiki/Search-usage#clear-nanorep-engine-instance) the instance of the engine when it is no longer in use.
+#### Note: It is the hosing app's responsibility to [clear the Nanorep's Engine instance](https://github.com/bold360ai/conversational_android_sdk/wiki/Search-usage#clear-nanorep-engine-instance) when it is no longer in use.
 
 ### WidgetListener (_NanoRepWidgetListener_)
 The `WidgetListener` interface is being used to interact between the app and the search SDK. it includes the following:
