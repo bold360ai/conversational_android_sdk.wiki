@@ -12,9 +12,9 @@ params.setContext(nrContext);
 */
 
 // Set the account params properties
-accountParams.setLabelsMode(true);
-accountParams.setOpenLinksInternally(false);
-accountParams.setContextExclusivity(false);
+accountParams.setLabelsMode(true/false);
+accountParams.setOpenLinksInternally(true/false);
+accountParams.setContextExclusivity(true/false);
 ```
 
 *`Initialize the Nanorep engine:`*
