@@ -72,7 +72,7 @@ android {
     buildToolsVersion '28.0.3'
 
     defaultConfig {
-        applicationId "app id"
+        applicationId "the app's id"
         minSdkVersion 19
         targetSdkVersion 28
         versionCode 1
