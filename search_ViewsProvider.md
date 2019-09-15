@@ -1,4 +1,4 @@
-# Views provider
+# Search Views provider
 
 The propose of this class is to enable the SDK views to be overridden by the hosting app.
 In order to supply the `views provider` to the SDK, the customer needs to implement the `FragmentInteraction` Interface, as presented at the **implementation example** [below](search_ViewsProvider#implementation-example).
