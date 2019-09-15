@@ -29,7 +29,7 @@ nanorepInstance.setWidgetListener(new WidgetListenerInstance)
 The `WidgetListener` interface is being used to interact between the app and the search SDK. it includes the following:
 
 * `void onConfigurationFetched()` - When being called the configuration is ready and can be used.
-* `void onInitializationFailure()` - InitializationFailure error accrued
+* `void onInitializationFailure()` - InitializationFailure error occurred
 * `void onEmptyDataResponse()` - An empty response has been received - failed to create a session
 * `void onChannel(NRChanneling.NRChannelingType channelingType, Object extraData)` - Handle channeling - currently is being called only for Phone channel
 * `void personalInfoWithExtraData(String channelDescription, String extraData, NRExtraDataListener listener)` - A function that gives the ability of adding extra data to the channels
@@ -37,5 +37,5 @@ The `WidgetListener` interface is being used to interact between the app and the
 * `void onCachedImageRequest(String url, NRCachedImageResponder responder)` - Fetch bitmap from network, cache or other resources to use at the labels menu
 
 In addition it also includes:
-`void onError(NRError error)` - All errors occurs at the SDK (except the `InitializationFailure` error) are being passed to the app handling by the `onError` method.
-For farther information about the error handling at he search widget, please follow the next [link](SearchErrorHandling).
+`void onError(NRError error)` - All the errors that occur at the SDK (except the `InitializationFailure` error) are being passed to the app by the `onError` method.
+For farther information about the error handling at the search widget, please follow the next [link](SearchErrorHandling).
