@@ -25,6 +25,8 @@ nanorepInstance.setHttpRequestTimeout(15);
 nanorepInstance.setWidgetListener(new WidgetListenerInstance)
 ```
 
+**> Note: It is the hosing app's responsibility to clear the instance of the engine when it is no longer in use.**
+
 ### WidgetListener (_NanoRepWidgetListener_)
 The `WidgetListener` interface is being used to interact between the app and the search SDK. it includes the following:
 
