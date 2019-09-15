@@ -59,4 +59,3 @@ Nanorep.getInstance().clearSession()
 ```java
  Nanorep.clearInstance();
 ```
-**> Note: It is the hosing app's responsibility to clear the instance of the engine when it is no longer in use.**
