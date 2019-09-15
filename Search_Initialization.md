@@ -1,6 +1,6 @@
 # The Search SDK engine's Initialization
 
-_The Search SDK engine uses the Single Tone pattern, hence it uses the same instance for the entire SDK session._
+_The Search SDK engine uses the Single Tone design pattern, hence it uses the same instance for the entire SDK session._
 
 *`Set the Account Params:`*
 ```java
