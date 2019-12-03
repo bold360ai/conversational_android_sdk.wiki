@@ -1,11 +1,11 @@
-##  Like view
+# Like view
 
 The like view type can be configured from the `"Feedback input"` field.
 The relevant fields can be shown at the `NRConfiguration()` class.
 
 > Note: Currently the SDK doesn't support icon changes.
 
-### Dislike Dialog configuration
+## Dislike Dialog configuration
 
 The dislike dialog type can be configured from the `Feedback submission` field at the console.
 
@@ -23,7 +23,7 @@ and the methods:
 The `DislikeConfiguration` class contains the basic configuration of the DislikeDialog:
 the default of this object is being set from the `NRConfiguration()` class.
 
-> Example:
+**<u>Example:</u>**
 
 ```java
 DislikeConfiguration configuration = new DislikeConfiguration(Nanorep.getInstance().getNRConfiguration()) {
@@ -70,10 +70,11 @@ DislikeConfiguration configuration = new DislikeConfiguration(Nanorep.getInstanc
 }
 ```
 
-### Update channels by the user's feedback:
+### Update channels by the user's feedback
 
 There is an option to update the channels field after the user send feedback using `updateDislikeChanneling()`.
-> Example:
+
+**<u>Example:</u>**
 
 ```java
 Nanorep.getInstance().updateDislikeChanneling(articleId, false, new OnDataResponse<List<NRChanneling>>() {

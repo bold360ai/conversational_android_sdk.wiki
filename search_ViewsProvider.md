@@ -29,15 +29,19 @@ In order to supply the `views provider` to the SDK, the customer needs to implem
 
 `int getArticleTitleLayout()`
 
-### Menu's design
+### Labels design
 
-`int getMenuViewLayout()`
+`int getLabelItemLayout()`
 
-`int getMenuItemLayout()`
+### Results design
+
+`int getResultsViewLayout()`
+
+`int getFaqItemLayout()`
 
 ### Confirmation Dialog view
 
-`int getConfirmationDialogsLayout()`
+`int getConfirmationDialogsView()`
 
 >Note: In order to change those views and continue using the SDK's controllers, one should use the same id's as shown at the next [examples](viewsProviderExamples).
 
@@ -55,7 +59,7 @@ In order to supply the `views provider` to the SDK, the customer needs to implem
 
 `NRCustomContentView getContentView (Context context)`
 
-Note: The right way to create a custom controller is to extend the "NRCustom ..." classes, that provide the basic interface to be implemented.
+> Note: The right way to create a custom controller is to extend the "NRCustom ..." classes, that provide the basic interface to be implemented.
 Follow the next [example](viewsProviderControllerExample) as a reference.
 
 ### General controls
@@ -65,10 +69,6 @@ Follow the next [example](viewsProviderControllerExample) as a reference.
 `boolean showChannelConfirmationDialogs(NRChanneling channeling)`- If returns false Channel ConfirmationDialogs won't be shown
 
 `boolean showFeedbackConfirmationDialogs()` - If returns false feedback confirmation dialogs won't be shown
-
-### **Data Classes**
-
-`ConfirmationDialogText getConfirmationDialogText (String kbLanguageCode)`- Set the confirmation dialogs texts
 
 ### Id's producer
 

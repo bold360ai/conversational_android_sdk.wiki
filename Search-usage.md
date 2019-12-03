@@ -1,6 +1,6 @@
 ## Using the search widget:
 
-#### Auto Complete:
+### Auto Complete
 
 ```java
 Nanorep.getInstance().suggestionsForText(suggestion, new Nanorep.OnSuggestionsFetchedListener() {
@@ -12,7 +12,7 @@ Nanorep.getInstance().suggestionsForText(suggestion, new Nanorep.OnSuggestionsFe
 ```
 `[NRSuggestions](NRSuggestions)` contains all the related data for auto complete
 
-#### Search:
+### Search for a Text
 
 ```java
 Nanorep.getInstance().searchText(text, new Nanorep.OnSearchResultsFetchedListener() {
@@ -23,9 +23,10 @@ Nanorep.getInstance().searchText(text, new Nanorep.OnSearchResultsFetchedListene
 });
 
 ```
+
 `[NRSearchResponse](NRSearchResponse)` contains the list of search results
 
-#### Submit a feedback:
+### Submit a feedback
 
 ```java
 NRFAQLikeParams likeParams = new NRFAQLikeParams(result, feedbackText); likeParams.setLikeType(likeType);
@@ -36,7 +37,7 @@ Nanorep.getInstance().likeForFAQResult(likeParams, new Nanorep.OnLikeSentListene
 });
 ```
 
-#### Get an article by articleId
+### Get an article by articleId
 
 ```java
 Nanorep.getInstance().fetchFAQAnswer(“articleId”, null, new Nanorep.OnFAQAnswerFetchedListener() {
@@ -48,13 +49,13 @@ Nanorep.getInstance().fetchFAQAnswer(“articleId”, null, new Nanorep.OnFAQAns
 ```
 `NRFAQAnswer` is an extension of `[NRQueryResult](NRQueryResult)` which contains all the data of the article
 
-#### Clear the current session:
+### Clear the current session
 
 ```java
 Nanorep.getInstance().clearSession()
 ```
 
-#### Clear Nanorep engine instance:
+### Clear Nanorep engine instance
 
 ```java
  Nanorep.clearInstance();
