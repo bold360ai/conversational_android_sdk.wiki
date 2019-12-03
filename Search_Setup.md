@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
 
-<application
+    <application
         ...
         <activity android:name=".MainActivity"
             android:windowSoftInputMode="adjustResize|stateHidden"
