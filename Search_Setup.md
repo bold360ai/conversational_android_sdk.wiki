@@ -25,13 +25,12 @@ buildscript {
     }
 
     ext {
-        kotlin_version = '1.3.50'
+        kotlin_version = '1.3.21'
         androidSupportVer = '28.0.0'
-        coroutines_version = '1.2.1'
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:3.5.0'
+        classpath 'com.android.tools.build:gradle:3.5.2'
         classpath 'com.jfrog.bintray.gradle:gradle-bintray-plugin:1.6'
         classpath 'com.github.dcendents:android-maven-gradle-plugin:2.1'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
@@ -52,12 +51,6 @@ allprojects {
         jcenter()
         google()
     }
-
-    ext {
-         kotlin_version = '1.3.50'
-         androidSupportVer = '28.0.0'
-         coroutines_version = '1.2.1'
-    }
 }
 
 task clean(type: Delete) {
@@ -75,7 +68,7 @@ android {
     buildToolsVersion '28.0.3'
 
     defaultConfig {
-        applicationId "the app's id"
+        applicationId "nanorep.nanoandroidwidgetdemoapp"
         minSdkVersion 19
         targetSdkVersion 28
         versionCode 1
@@ -93,8 +86,8 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation 'com.nanorep.search:ui:2.1.0'
-    implementation 'com.nanorep.search:engine:2.1.0'
+    implementation 'com.nanorep.search:ui:2.1.1'
+    implementation 'com.nanorep.search:engine:2.1.1'
     implementation 'com.google.code.gson:gson:2.8.5'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
     implementation "com.android.support:design:$androidSupportVer"
