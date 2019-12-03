@@ -25,7 +25,9 @@ buildscript {
     }
 
     ext {
-        kotlin_version = '1.3.21'
+        kotlin_version = '1.3.50'
+        androidSupportVer = '28.0.0'
+        coroutines_version = '1.2.1'
     }
 
     dependencies {
@@ -52,8 +54,9 @@ allprojects {
     }
 
     ext {
-        kotlin_version = '1.3.21'
-        androidSupportVer = '28.0.0'
+         kotlin_version = '1.3.50'
+         androidSupportVer = '28.0.0'
+         coroutines_version = '1.2.1'
     }
 }
 
