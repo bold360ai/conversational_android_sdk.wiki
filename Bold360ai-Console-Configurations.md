@@ -9,23 +9,26 @@ At the Account's Bold360ai console:
 4. Select the relevant KnowledgeBase
 5. Click on "Advanced"
 6. Scroll Down to "Onload page script"
-7. Insert a script by the next structure:
+7. Insert a script(`Json Array`) by the next structure:
 
-`[{
-"title": "First Label Name",
-"id": "label id",
-"context": "",
-"icon": "https://.../labelIcon.png"
-}, {
-"title": "Second Label Name",
-"id": "label id",
-"context": "",
-"icon": "https://.../labelIcon.png"
-}
+```javascript
+[
+   {
+      "title": "First Label Name",
+      "id": "label id",
+      "context": "",
+      "icon": "https://.../labelIcon.png"
+    },
+    {
+      "title": "Second Label Name",
+      "id": "label id",
+      "context": "",
+      "icon": "https://.../labelIcon.png"
+    }
 ...
 ...
-]`
-
+]
+```
 8. Click on Save Changes
 
 ### Context Categories Configuration
@@ -36,21 +39,26 @@ At the Account's Bold360ai console:
 4. Select the relevant KnowledgeBase
 5. Click on "Advanced"
 6. Scroll Down to "Onload page script"
-7. Insert a script by the next structure:
+7. Insert a script(`Json Array`) by the next structure:
 
-`[{"title": "First Label Name",
-"id": "",
-"context": "ContextKey:FirstContextValue",
-"icon": "https://.../labelIcon.png"
-}, {
-"title": "Second Label Name",
-"id": "",
-"context": "ContextKey:SecondContextValue",
-"icon": "https://.../labelIcon.png"
-}
+```javascript
+[
+   {
+      "title": "First Label Name",
+      "id": "",
+      "context": "ContextKey:FirstContextValue",
+      "icon": "https://.../labelIcon.png"
+    },
+    {
+      "title": "Second Label Name",
+      "id": "",
+      "context": "ContextKey:SecondContextValue",
+      "icon": "https://.../labelIcon.png"
+    }
 ...
 ...
-]`
+]
+```
 
 8. Click on Save Changes
 
