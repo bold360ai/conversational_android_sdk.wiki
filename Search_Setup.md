@@ -3,24 +3,24 @@
 *`AndroidManifest:`*
 
 ```xml
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.CALL_PHONE" />
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+<uses-permission android:name="android.permission.CALL_PHONE" />
 
-    <application
-        ...
-        <activity android:name=".MainActivity"
-            android:windowSoftInputMode="adjustResize|stateHidden"
-            android:configChanges="orientation|layoutDirection|locale">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+<application
+  ...
+  <activity android:name=".MainActivity"
+      android:windowSoftInputMode="adjustResize|stateHidden"
+      android:configChanges="orientation|layoutDirection|locale">
+      <intent-filter>
+           <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+           <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+   </activity>
         ...
-    </application>
+</application>
 ```
 
 *`Project build.gradle:`*
