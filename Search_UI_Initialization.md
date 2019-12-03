@@ -9,73 +9,118 @@ The search SDK has 4 default UI variations.
 3. FAQs
 4. Deep Linking
 
-## Search UI default Fragments
+## Console Configurations
 
-In order to initialize the SDK with one of those varietions follow the next instractions:
+### 1. Labels/ Categories
 
-1. _Main fragment_ - Relevant for labels/categories supported accounts. In order to configure it at the Bold360ai console please follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-labelscategories-for-an-account)
+This variation contains an On Load script to be configured at the Bold360ai console.
+In order to learn how to configure it follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#On_Load_Script_Configurations)
 
-2. _FAQ's fragment ("Results Fragment")_ - Present faq's.  In order to configure it at the Bold360ai console please follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-faqs)
+### 2. Support Center
 
-3. _DeepLink fragment_ - Present a specific article by its ID.
+In order to configure the Labels at the Bold360ai console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#Labels_Configuration)
 
-The ui needs to be lunched only after the SDK has been initialized.
-In order to know more about the SDK initializtion please follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Initialization).
+In order to configure a `Support Center` at the console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#Add_a_Support_Center_configuration)
+
+### 3. FAQs
+
+In order to configure it at the Bold360ai console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-faqs)
+
+## Default Fragments instances creation
+
+The UI needs to be lunched only after the SDK has been initialized.
+In order to know more about the SDK initializtion follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Initialization).
 
 When `onConfigurationFetched()` at the [Widget Listener](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Initialization#widgetlistener-nanorepwidgetlistener) is being called the configuration is ready and can be used:
 
-__*Start with labels/categories mode*__
+In order to initialize the SDK with one of the above varietions follow the next instractions:
+
+### __*Main Fragment*__
+
+This Fragment is relevent only for the labels/categories variation.
+
+> Note: The `account params` must be set to `labelsMode` as explained [here](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Engine_Initialization#set-the-account-params-properties)
 
 ```java
  getSupportFragmentManager()
-                .beginTransaction()
-                .replace(R.id.content_main, NRMainFragment.newInstance(), NRMainFragment.TAG)
-                .addToBackStack(null)
-                .commit();
+        .beginTransaction()
+        .replace(R.id.content_main, NRMainFragment.newInstance(), NRMainFragment.TAG)
+        .addToBackStack(null)
+        .commit();
 ```
+
 With a custom SearchViewsProvider injection:
-```java
- getSupportFragmentManager()
-                .beginTransaction()
-                .replace(R.id.content_main_activity, NRMainFragment.newInstance(new SearchInjector() {
-                     @Override
-                     public SearchViewsProvider getUiProvider() {
-                          return myViewsProvider;
-                      }
-                }), NRMainFragment.TAG)
-                .addToBackStack(null)
-                .commit();
-```
-
-__*Start with Faq's mode*__
 
 ```java
  getSupportFragmentManager()
+        .beginTransaction()
+        .replace(R.id.content_main_activity, NRMainFragment.newInstance(new SearchInjector() {
+           @Override
+           public SearchViewsProvider getUiProvider() {
+             return myViewsProvider;
+           }
+        }), NRMainFragment.TAG)
+        .addToBackStack(null)
+        .commit();
+```
+
+### __*Results Fragment*__
+
+This Fragment is relevent for two variations:
+
+#### Support Center
+
+```java
+
+FAQDataSource supportCenterDataSource = new FAQDataSource();
+
+        fragmentManager
                 .beginTransaction()
-                .replace(R.id.content_main, ResultsFragment.newInstance(), NRMainFragment.TAG)
+                .replace(R.id.content_main_activity, ResultsFragment.newInstance(null, supportCenterDataSource, myViewsProvider),  ResultsFragment.TAG)
                 .addToBackStack(null)
                 .commit();
 
 ```
+
+##### FAQDataSource
+
+The activity pass an empty `FAQDataSource` object.
+This object handles the support center navigation and saves the user's actions to the LRU cache.
+Therefore, its the activity's reponsibility to clear the cache when the SDK exits using the next:
+
+```java
+supportCenterDataSource.onDestroy();
+```
+
+#### FAQs
+
+```java
+ getSupportFragmentManager()
+        .beginTransaction()
+        .replace(R.id.content_main, ResultsFragment.newInstance(), NRMainFragment.TAG)
+        .addToBackStack(null)
+        .commit();
+
+```
+
 With a custom SearchViewsProvider injection:
+
 ```java
  getSupportFragmentManager()
-                .beginTransaction()
-                .replace(R.id.content_main_activity, ResultsFragment.newInstance(new SearchInjector() {
-                     @Override
-                     public SearchViewsProvider getUiProvider() {
-                         return myViewsProvider;
-                     }
-                 }),  ResultsFragment.TAG)
-                 .addToBackStack(null)
-                 .commit();           
+        .beginTransaction()
+        .replace(R.id.content_main_activity, ResultsFragment.newInstance(new SearchInjector() {
+           @Override
+           public SearchViewsProvider getUiProvider() {
+             return myViewsProvider;
+           }
+         }), ResultsFragment.TAG)
+         .addToBackStack(null)
+         .commit();
 ```
 
+### __*DeepLink fragment*__
 
-
-__*Open a Deep Link article*__
-
-Using the next snipped, the user can open an article directly.
+This Fragment is used to present a specific article by its ID.
 
 ```java
 
@@ -83,24 +128,24 @@ Using the next snipped, the user can open an article directly.
  articleExtraData.put("example", "122222");
 
  Fragment deepLinkFragment = DeepLinkFragment
-       .newInstance(articleId, nanorepInstance, new DeepLinkFragment.deepLinkingServicesProvider(){
+    .newInstance(articleId, nanorepInstance, new DeepLinkFragment.deepLinkingServicesProvider(){
 
-            @Override
-            public Nanorep.NanoRepWidgetListener getWidgetListener() {
-                return null;
-            }
+      @Override
+      public Nanorep.NanoRepWidgetListener getWidgetListener() {
+        return null;
+      }
 
-            @Override
-            public SearchViewsProvider getSearchViewsProvider() {
-                return myViewsProvider;
-            }
-        });
+      @Override
+      public SearchViewsProvider getSearchViewsProvider() {
+        return myViewsProvider;
+      }
+    });
 
  deepLinkFragment.setArticleExtraData(articleExtraData);
 
  getSupportFragmentManager()
-        .beginTransaction()
-        .replace(R.id.content_main, deepLinkFragment, articleId)
-        .addToBackStack(null)
-        .commit();
+    .beginTransaction()
+    .replace(R.id.content_main, deepLinkFragment, articleId)
+    .addToBackStack(null)
+    .commit();
 ```

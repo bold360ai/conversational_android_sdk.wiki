@@ -13,18 +13,18 @@ public interface ConversationListener {
 }
 ```
 
-Errors are represented by **NRError** class.   
-The cause for the error and the relevant action activation, can be established by checking the errorCode and the errorReason. 
+Errors are represented by **NRError** class.
+The cause for the error and the relevant action activation, can be established by checking the errorCode and the errorReason.
 
 ``` kotlin
 data class NRError @JvmOverloads constructor(
     @ErrorCode var errorCode: String = GeneralError,
     @SerializedName("error")@ErrorReason var reason:String? = null,
     var description: String?= null,
-    var data: Any? = null ) 
+    var data: Any? = null )
 ```
 
-ErrorCode and ErrorReason can be on of the following constant values:   
+ErrorCode and ErrorReason can be on of the following constant values:
 ``` kotlin
     const val ConversationCreationError = "conversation_creation_error"
     const val StatementError = "statement_error"
