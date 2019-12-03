@@ -88,6 +88,8 @@ The activity pass an empty `FAQDataSource` object.
 This object handles the support center navigation and saves the user's actions to the LRU cache.
 Therefore, its the activity's reponsibility to clear the cache when the SDK exits using the next:
 
+> Note: The `account params` must be set to `supportCenterMode` as explained [here](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Engine_Initialization#set-the-account-params-properties)
+
 ```java
 supportCenterDataSource.onDestroy();
 ```
