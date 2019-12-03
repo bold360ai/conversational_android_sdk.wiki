@@ -20,7 +20,7 @@ In order to learn how to configure it follow the next [link](https://github.com/
 
 In order to configure the Labels at the Bold360ai console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#Labels_Configuration)
 
-In order to configure a `Support Center` at the console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#Add_a_Support_Center_configuration)
+In order to configure a `Support Center` at the console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#add-a-support-center-configuration)
 
 ### 3. FAQs
 
