@@ -82,7 +82,7 @@ FAQDataSource supportCenterDataSource = new FAQDataSource();
 
 ```
 
-##### FAQDataSource
+##### __`FAQDataSource`__
 
 The activity pass an empty `FAQDataSource` object.
 This object handles the support center navigation and saves the user's actions to the LRU cache.
