@@ -51,26 +51,26 @@ This Fragment is relevent only for the labels/categories variation.
 > **Note:** The `account params` must be set to `labelsMode` as explained [here](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Engine_Initialization#set-the-account-params-properties)
 
 ```java
- getSupportFragmentManager()
-        .beginTransaction()
-        .replace(R.id.content_main, NRMainFragment.newInstance(), NRMainFragment.TAG)
-        .addToBackStack(null)
-        .commit();
+getSupportFragmentManager()
+    .beginTransaction()
+    .replace(R.id.content_main, NRMainFragment.newInstance(), NRMainFragment.TAG)
+    .addToBackStack(null)
+    .commit();
 ```
 
 With a custom SearchViewsProvider injection:
 
 ```java
- getSupportFragmentManager()
-        .beginTransaction()
-        .replace(R.id.content_main_activity, NRMainFragment.newInstance(new SearchInjector() {
-           @Override
-           public SearchViewsProvider getUiProvider() {
-             return myViewsProvider;
-           }
-        }), NRMainFragment.TAG)
-        .addToBackStack(null)
-        .commit();
+getSupportFragmentManager()
+   .beginTransaction()
+   .replace(R.id.content_main_activity, NRMainFragment.newInstance(new SearchInjector() {
+       @Override
+       public SearchViewsProvider getUiProvider() {
+          return myViewsProvider;
+       }
+   }), NRMainFragment.TAG)
+   .addToBackStack(null)
+   .commit();
 ```
 
 ### __*Results Fragment*__
