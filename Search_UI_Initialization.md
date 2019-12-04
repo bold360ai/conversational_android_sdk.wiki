@@ -15,7 +15,7 @@ The Search navigation can be preformed via `Labels` or `Categories`
 * Labels are article groups that filters the articles regardless their context
 * Categories are context filters
 
-### 1. Labels/ Categories fetched from a `On Load Script`
+### 1. Labels/ Categories fetched from an `On Load` script
 
 This variation presents the predefined Labels/Categories that are located at the script. 
 For more information about how to configure an `On Load Script` at the Bold360ai console, follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#On_Load_Script_Configurations)
