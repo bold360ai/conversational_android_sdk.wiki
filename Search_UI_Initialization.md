@@ -2,7 +2,7 @@
 
 ## Search variations
 
-The search SDK has 4 default UI variations.
+The search SDK has 4 provided UI variations.
 
 1. Labels/Categories
 2. Support Center
