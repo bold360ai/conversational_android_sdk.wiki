@@ -11,12 +11,21 @@ The search SDK has 4 provided UI variations.
 
 ## Console Configurations
 
-### 1. Labels/ Categories
+The Search navigation can be preformed via `Labels` or `Categories`
+* Labels are article groups that filters the articles regardless their context
+* Categories are context filters
+
+### 1. Labels/ Categories fetched from a `On Load Script`
+
+This variation presents the predefined Labels/Categories that are configured at the script. 
 
 This variation requires an `On Load Script` to be configured at the Bold360ai console.
 In order to learn how to configure it follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#On_Load_Script_Configurations)
 
 ### 2. Support Center
+
+This variation enables navigation through `Labels Trees` (Labels with SubLabels).
+Here, the labels icons and the user's navigation history are being saved at the device temporary memory (LRU cache) in order to improve performance and decrease network interactions
 
 In order to configure the Labels at the Bold360ai console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#Labels_Configuration)
 
