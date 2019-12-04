@@ -107,11 +107,10 @@ supportCenterDataSource.onDestroy();
 
 ```java
  getSupportFragmentManager()
-        .beginTransaction()
-        .replace(R.id.content_main, ResultsFragment.newInstance(), NRMainFragment.TAG)
-        .addToBackStack(null)
-        .commit();
-
+          .beginTransaction()
+          .replace(R.id.activity_content_main, ResultsFragment.newInstance(), ResultsFragment.TAG)
+          .addToBackStack(null)
+          .commit();
 ```
 
 With a custom SearchViewsProvider injection:
