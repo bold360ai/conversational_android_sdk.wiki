@@ -1,39 +1,22 @@
 # SDK provided UI initialization
 
+The Search navigation can be preformed via `Labels` or `Categories`
+- Labels are article groups that filters the articles regardless their context
+- Categories are context filters
+
 ## Search variations
 
-The search SDK has 4 provided UI variations.
+**The search SDK provides 4 UI variations**
 
-1. Labels/Categories
-2. Support Center
-3. FAQs
-4. Deep Linking
+1. **Labels/Categories** - This variation presents the predefined Labels/Categories that are located at the `On Load script`. 
+* For more information about how to configure an `On Load Script` at the Bold360ai console, follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#On_Load_Script_Configurations).
+2. **Support Center** - This variation enables navigation through `Labels Trees` (Labels with SubLabels). 
+* For more information about how to configure the Labels at the Bold360ai console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#Labels_Configuration). 
+* For more information about how to configure a `Support Center` at the console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#add-a-support-center-configuration).
 
-## Console Configurations
-
-The Search navigation can be preformed via `Labels` or `Categories`
-* Labels are article groups that filters the articles regardless their context
-* Categories are context filters
-
-### 1. Labels/ Categories fetched from an `On Load` script
-
-This variation presents the predefined Labels/Categories that are located at the script.
-
-For more information about how to configure an `On Load Script` at the Bold360ai console, follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#On_Load_Script_Configurations)
-
-### 2. Support Center
-
-This variation enables navigation through `Labels Trees` (Labels with SubLabels).
-
-In order to configure the Labels at the Bold360ai console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#Labels_Configuration)
-
-In order to configure a `Support Center` at the console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#add-a-support-center-configuration)
-
-### 3. FAQs
-
-This is the basic variation of the Search SDK. It presents all the faqs that are configured at the console. 
-
-In order to configure it at the Bold360ai console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-faqs)
+3. **FAQs** - This is the basic variation of the Search SDK. It presents the faqs that are configured at the console.
+* For more information about how to configure it at the Bold360ai console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-faqs).
+4. **Deep Linking** - Present an article directly using its ID.
 
 ## Provided Fragments instances creation
 
