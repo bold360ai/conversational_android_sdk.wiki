@@ -30,4 +30,4 @@ dependencies {
 ...
 ```
 
-> **Note:** Follow the Sample Application in order to view the full Gradle and Manifest files
+> **Note:** For farther information follow the Sample Application in order to view the full Gradle and Manifest files
