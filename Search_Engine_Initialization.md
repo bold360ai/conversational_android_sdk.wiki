@@ -31,6 +31,16 @@ accountParams.setOpenLinksInternally(true/false);
 accountParams.setContextExclusivity(true/false);
 ```
 
+## Initializing the Search SDK's engine
+
+```java
+Nanorep.initialize(accountParams);
+Nanorep nanorepInstance = Nanorep.getInstance();
+nanorepInstance.setHttpRequestTimeout(15);
+```
+
+> Note: It is the app's responsibility to [clear the SDK's Engine instance](https://github.com/bold360ai/conversational_android_sdk/wiki/Search-usage#clear-nanorep-engine-instance) when it is no longer in use
+
 ## Setting the WidgetListener (`NanoRepWidgetListener`)
 
 The WidgestListener is used by the app to interact with the search SDK.
@@ -48,13 +58,6 @@ In addition it also includes:
 `void onError(NRError error)` - All the errors that occur at the SDK (except the `InitializationFailure` error) are being passed to the app by the `onError` method.
 For farther information about the error handling at the search widget, please follow the next [link](SearchErrorHandling).
 
-## Initializing the Search SDK's engine
-
 ```java
-Nanorep.initialize(accountParams);
-Nanorep nanorepInstance = Nanorep.getInstance();
-nanorepInstance.setHttpRequestTimeout(15);
 nanorepInstance.setWidgetListener(new WidgetListenerInstance)
 ```
-
-> Note: It is the app's responsibility to [clear the SDK's Engine instance](https://github.com/bold360ai/conversational_android_sdk/wiki/Search-usage#clear-nanorep-engine-instance) when it is no longer in use
