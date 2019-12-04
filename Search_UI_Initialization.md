@@ -13,7 +13,7 @@ The search SDK has 4 provided UI variations.
 
 ### 1. Labels/ Categories
 
-This variation contains an On Load script to be configured at the Bold360ai console.
+This variation requires an `On Load Script` to be configured at the Bold360ai console.
 In order to learn how to configure it follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#On_Load_Script_Configurations)
 
 ### 2. Support Center
