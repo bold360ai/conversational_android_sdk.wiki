@@ -18,7 +18,6 @@
 
 ```javascript
 ...
-
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     implementation 'com.nanorep.search:ui:2.1.1'
