@@ -24,4 +24,4 @@ dependencies {
 }
 ```
 
-> **Note:** Follow the demo in order to view the full Gradle and Manifest files
+> **Note:** Follow the Sample Application in order to view the full Gradle and Manifest files
