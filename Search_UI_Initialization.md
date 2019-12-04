@@ -68,7 +68,7 @@ getSupportFragmentManager()
         public SearchViewsProvider getUiProvider() {
           return myViewsProvider;
         }
-    }), NRMainFragment.TAG)
+     }), NRMainFragment.TAG)
     .addToBackStack(null)
     .commit();
 ```
