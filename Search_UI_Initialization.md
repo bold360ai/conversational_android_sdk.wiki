@@ -1,4 +1,4 @@
-# Default UI initialization
+# SDK provided UI initialization
 
 ## Search variations
 
