@@ -31,7 +31,7 @@ In order to configure a `Support Center` at the console follow the next [link](h
 
 ### 3. FAQs
 
-This is the most basic variation of the Search SDK. It presents all the faqs that are configured at the console. 
+This is the basic variation of the Search SDK. It presents all the faqs that are configured at the console. 
 
 In order to configure it at the Bold360ai console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-faqs)
 
