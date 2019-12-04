@@ -25,8 +25,6 @@ For more information about how to configure an `On Load Script` at the Bold360ai
 
 This variation enables navigation through `Labels Trees` (Labels with SubLabels).
 
-Here, the labels icons and the user's navigation history are being saved at the device temporary memory (LRU cache) in order to improve performance and decrease network interactions
-
 In order to configure the Labels at the Bold360ai console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#Labels_Configuration)
 
 In order to configure a `Support Center` at the console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#add-a-support-center-configuration)
