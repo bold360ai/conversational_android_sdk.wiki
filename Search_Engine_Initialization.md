@@ -33,7 +33,8 @@ accountParams.setContextExclusivity(true/false);
 
 ## Setting the WidgetListener (`NanoRepWidgetListener`)
 
-The `WidgetListener` interface is being used to interact between the app and the search SDK. it includes the following:
+The WidgestListener is used by the app to interact with the search SDK.
+it includes the following:
 
 * `void onConfigurationFetched()` - When being called the configuration is ready and can be used.
 * `void onInitializationFailure()` - InitializationFailure error occurred
