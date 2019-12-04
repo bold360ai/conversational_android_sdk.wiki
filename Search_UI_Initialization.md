@@ -62,15 +62,15 @@ With a custom SearchViewsProvider injection:
 
 ```java
 getSupportFragmentManager()
-   .beginTransaction()
-   .replace(R.id.content_main_activity, NRMainFragment.newInstance(new SearchInjector() {
-       @Override
-       public SearchViewsProvider getUiProvider() {
+    .beginTransaction()
+    .replace(R.id.content_main_activity, NRMainFragment.newInstance(new SearchInjector() {
+        @Override
+        public SearchViewsProvider getUiProvider() {
           return myViewsProvider;
-       }
-   }), NRMainFragment.TAG)
-   .addToBackStack(null)
-   .commit();
+        }
+    }), NRMainFragment.TAG)
+    .addToBackStack(null)
+    .commit();
 ```
 
 ### __*Results Fragment*__
