@@ -35,7 +35,7 @@ This is the most basic variation of the Search SDK. It presents all the faqs tha
 
 In order to configure it at the Bold360ai console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-faqs)
 
-## Default Fragments instances creation
+## Provided Fragments instances creation
 
 The UI needs to be lunched only after the SDK has been initialized.
 In order to know more about the SDK initializtion follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Initialization).
