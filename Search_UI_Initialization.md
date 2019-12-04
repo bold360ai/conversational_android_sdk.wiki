@@ -18,7 +18,7 @@ The Search navigation can be preformed via `Labels` or `Categories`
 * For more information about how to configure it at the Bold360ai console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-faqs).
 4. **Deep Linking** - Present an article directly using its ID.
 
-## Provided Fragments instances creation
+## How to initialize the provided UI
 
 The UI needs to be lunched only after the SDK has been initialized.
 In order to know more about the SDK initializtion follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Initialization).
