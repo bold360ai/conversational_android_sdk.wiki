@@ -58,6 +58,7 @@ In addition it also includes:
 `void onError(NRError error)` - All the errors that occur at the SDK (except the `InitializationFailure` error) are being passed to the app by the `onError` method.
 For farther information about the error handling at the search widget, please follow the next [link](SearchErrorHandling).
 
+**Adding the widget listener to the engine:**
 ```java
 nanorepInstance.setWidgetListener(new WidgetListenerInstance)
 ```
