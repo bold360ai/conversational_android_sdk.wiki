@@ -14,31 +14,33 @@ The search SDK provides 4 UI variations:
 
 This variation presents the predefined Labels/Categories that are located at the `On Load script`
 
-**How to configure**:
- The `On Load Script` is configured [at the Bold360ai console](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#On_Load_Script_Configurations).
-
-**How to implement**:
-This variation is being preformed using the [MainFragment](#Main-Fragment).
+  |                  |                                                                                                                                                                                            |
+|------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| How to configure | The `On Load Script` is configured [at the Bold360ai console](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#On_Load_Script_Configurations) |
+| How to implement | This variation is being preformed using the [MainFragment](#Main-Fragment)                                                                                                                 |
+|                  |                                                                                                                                                                                            |
 
 ### **2. Support Center**
 
 This variation enables navigation through `Labels Trees` (Labels with SubLabels).
 
-**How to configure**:
-Labels are configured at the at the [Bold360ai console](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#Labels_Configuration). 
-Farther more, a [`Support Center` configuration](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#add-a-support-center-configuration) needs to be set also.
-
-**How to implement**: This variation is being preformed using the [Results Fragment](#Support-Center).
+|                  |                                                                                                                                                                                                                                                                                                                                                                                      |
+|------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| How to configure | Labels are configured at the at the [Bold360ai console](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#Labels_Configuration). Farther more, a [`Support Center` configuration](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#add-a-support-center-configuration) needs to be set also |
+| How to implement | This variation is being preformed using the [Results Fragment](#Support-Center)                                                                                                                                                                                                                                                                                                      |
+|                  |                                                                                                                                                                                                                                                                                                                                                                                      |
 
 ### **3. FAQs**
 
 This is the basic variation of the Search SDK, it presents the faqs.
 
-**How to configure**:
-The faqs are [configured at the console](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-faqs).
-> Note: If there is a defined [initial context](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Engine_Initialization#set-an-initial-context), the faqs would be filtered by it.
+|                  |                                                                                                                                                        |
+|------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
+| How to configure | The faqs are [configured at the console](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-faqs) |
+| How to implement | This variation is being preformed using the [Results Fragment](#FAQs)                                                                                  |
+|                  |                                                                                                                                                        |
 
-**How to implement**: This variation is being preformed using the [Results Fragment](#FAQs).
+> Note: If there is a defined [initial context](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Engine_Initialization#set-an-initial-context), the faqs would be filtered by it.
 
 ### 4. **Deep Linking** - Present an article directly using its ID.
 
