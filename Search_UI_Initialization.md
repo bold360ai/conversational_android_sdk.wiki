@@ -1,6 +1,6 @@
 # SDK provided UI initialization
 
-Definitions:
+## SDK objects Definitions:
 
 - Labels are article groups that filters the articles regardless their context
 - Categories are context filters
