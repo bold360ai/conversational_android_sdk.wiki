@@ -44,7 +44,10 @@ This is the basic variation of the Search SDK, it presents the faqs.
 
 ### 4. **Deep Linking** - Present an article directly using its ID.
 
-**How to implement**: This variation is being preformed using the [DeepLink Fragment](#DeepLink-fragment).
+|                  |                                                                                     |
+|------------------|-------------------------------------------------------------------------------------|
+| How to implement | This variation is being preformed using the [DeepLink Fragment](#DeepLink-fragment) |
+|                  |                                                                                     |
 
 ## How to initialize the provided UI
 
