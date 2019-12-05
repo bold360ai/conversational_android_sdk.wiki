@@ -1,33 +1,56 @@
 # SDK provided UI initialization
 
-The Search navigation can be preformed via `Labels` or `Categories`
+Definitions:
+
 - Labels are article groups that filters the articles regardless their context
 - Categories are context filters
+- FAQs are the knowledge base articles
 
 ## Search variations
 
-**The search SDK provides 4 UI variations**
+The search SDK provides 4 UI variations:
 
-1. **Labels/Categories** - This variation presents the predefined Labels/Categories that are located at the `On Load script`. 
-* For more information about how to configure an `On Load Script` at the Bold360ai console, follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#On_Load_Script_Configurations).
-2. **Support Center** - This variation enables navigation through `Labels Trees` (Labels with SubLabels). 
-* For more information about how to configure the Labels at the Bold360ai console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#Labels_Configuration). 
-* For more information about how to configure a `Support Center` at the console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#add-a-support-center-configuration).
+### 1. Labels/Categories
 
-3. **FAQs** - This is the basic variation of the Search SDK. It presents the faqs that are configured at the console.
-* For more information about how to configure it at the Bold360ai console follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-faqs).
-4. **Deep Linking** - Present an article directly using its ID.
+This variation presents the predefined Labels/Categories that are located at the `On Load script`
+
+**How to configure**:
+ The `On Load Script` is configured [at the Bold360ai console](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#On_Load_Script_Configurations).
+
+**How to implement**:
+This variation is being preformed using the [MainFragment](#Main-Fragment).
+
+### **2. Support Center**
+
+This variation enables navigation through `Labels Trees` (Labels with SubLabels).
+
+**How to configure**:
+Labels are configured at the at the [Bold360ai console](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#Labels_Configuration). 
+Farther more, a [`Support Center` configuration](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#add-a-support-center-configuration) needs to be set also.
+
+**How to implement**: This variation is being preformed using the [Results Fragment](#Support-Center).
+
+### **3. FAQs**
+
+This is the basic variation of the Search SDK, it presents the faqs.
+
+**How to configure**:
+The faqs that are [configured at the console](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-faqs).
+> Note: If there is a defined [initial context](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Engine_Initialization#set-an-initial-context), the faqs would be filtered by it.
+
+**How to implement**: This variation is being preformed using the [Results Fragment](#FAQs).
+
+### 4. **Deep Linking** - Present an article directly using its ID.
+
+**How to implement**: This variation is being preformed using the [DeepLink Fragment](#DeepLink-fragment).
 
 ## How to initialize the provided UI
 
-The UI needs to be lunched only after the SDK has been initialized.
-In order to know more about the SDK initializtion follow the next [link](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Initialization).
-
-When `onConfigurationFetched()` at the [Widget Listener](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Initialization#widgetlistener-nanorepwidgetlistener) is being called the configuration is ready and can be used:
+Once WidgetListener:onConfigurationFetched is called, SDK has been [initialized](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Engine_Initialization) and the UI can be initialized and lunched.
 
 In order to initialize the SDK with one of the above varietions follow the next instractions:
 
-### __*Main Fragment*__
+### <u>__*Main Fragment*__</u>
 
 This Fragment is relevent only for the labels/categories variation.
 
@@ -56,7 +79,7 @@ getSupportFragmentManager()
     .commit();
 ```
 
-### __*Results Fragment*__
+### <u>__*Results Fragment*__</u>
 
 This Fragment is relevent for two variations:
 
@@ -74,17 +97,17 @@ FAQDataSource supportCenterDataSource = new FAQDataSource();
 
 ```
 
-##### __`FAQDataSource`__
+ __`FAQDataSource`__
 
 The activity pass an empty `FAQDataSource` object.
 This object handles the support center navigation and saves the user's actions to the LRU cache.
 Therefore, its the activity's reponsibility to clear the cache when the SDK exits using the next:
+
 ```java
 supportCenterDataSource.onDestroy();
 ```
 
-> **Note:** The `account params` must be set to `supportCenterMode` as explained [here](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Engine_Initialization#set-the-account-params-properties)
-
+> **Note:** The `account params` must be set to `supportCenterMode` as explained at the [account params properties](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Engine_Initialization#set-the-account-params-properties)
 
 #### FAQs
 
@@ -111,7 +134,7 @@ With a custom SearchViewsProvider injection:
          .commit();
 ```
 
-### __*DeepLink fragment*__
+### <u>__*DeepLink fragment*__</u>
 
 This Fragment is used to present a specific article by its ID.
 
