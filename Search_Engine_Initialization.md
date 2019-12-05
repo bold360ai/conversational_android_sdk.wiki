@@ -60,5 +60,5 @@ For farther information about the error handling at the search widget, please fo
 
 **Adding the widget listener to the engine:**
 ```java
-nanorepInstance.setWidgetListener(WidgetListener Concrete class instance)
+nanorepInstance.setWidgetListener(WidgetListener concrete class instance)
 ```
