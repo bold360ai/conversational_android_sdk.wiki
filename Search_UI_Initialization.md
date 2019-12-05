@@ -2,9 +2,9 @@
 
 ## SDK objects Definitions:
 
-- Labels are article groups that filters the articles regardless their context
-- Categories are context filters
-- FAQs are the knowledge base articles
+- Labels - article groups that filters the articles regardless their context
+- Categories - context filters
+- FAQs - KnowledgeBase articles
 
 ## Search variations
 
