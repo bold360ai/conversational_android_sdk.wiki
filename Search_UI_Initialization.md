@@ -35,7 +35,7 @@ Farther more, a [`Support Center` configuration](https://github.com/bold360ai/co
 This is the basic variation of the Search SDK, it presents the faqs.
 
 **How to configure**:
-The faqs that are [configured at the console](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-faqs).
+The faqs are [configured at the console](https://github.com/bold360ai/conversational_android_sdk/wiki/Bold360ai-Console-Configurations#configure-faqs).
 > Note: If there is a defined [initial context](https://github.com/bold360ai/conversational_android_sdk/wiki/Search_Engine_Initialization#set-an-initial-context), the faqs would be filtered by it.
 
 **How to implement**: This variation is being preformed using the [Results Fragment](#FAQs).
