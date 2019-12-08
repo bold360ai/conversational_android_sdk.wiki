@@ -20,8 +20,8 @@
 ...
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation 'com.nanorep.search:ui:2.1.1'
-    implementation 'com.nanorep.search:engine:2.1.1'
+    implementation 'com.nanorep.search:ui:2.1.4'
+    implementation 'com.nanorep.search:engine:2.1.4'
     implementation 'com.google.code.gson:gson:2.8.5'
     implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.3.60"
     implementation "com.android.support:design:$androidSupportVer"
